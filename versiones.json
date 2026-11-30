@@ -2,6 +2,120 @@
   "canal": "estable",
   "versiones": [
     {
+      "version": "v1.18.0",
+      "fecha": "2026-11-30T15:48:46Z",
+      "imagen": "ghcr.io/openbox-co/proteo@sha256:0fdb6b301a55c75cde5c274267331c437c6887a61509fc432369acfb1482a072",
+      "vuelta_atras": true,
+      "seguridad": false,
+      "notas": "Los mensajes llegan en vivo también en el chat de la web, las horas salen en la zona del negocio y hay un reloj en la barra.",
+      "modulos": {
+        "agenda": {
+          "version": "0.3.3",
+          "notas": [
+            "Las horas de las citas, los huecos y los días de la semana salen en la zona horaria del negocio, no en la del computador de quien mira.",
+            "Los avisos de citas dicen la hora del negocio, en español y en 12 horas."
+          ]
+        },
+        "campanas": {
+          "version": "1.1.1",
+          "notas": [
+            "Las conversiones de cada cuenta se configuran en un diálogo; la página muestra si están activas."
+          ]
+        },
+        "catalogo": {
+          "version": "1.0.1",
+          "notas": [
+            "La base de la tienda se conecta o cambia en un diálogo; la página solo muestra si está conectada."
+          ]
+        },
+        "chat_web": {
+          "version": "1.2.2",
+          "notas": [
+            "Lo que escribe el equipo llega al momento al visitante, también si PROTEO todavía atendía la conversación."
+          ]
+        },
+        "clientes": {
+          "version": "0.1.1",
+          "notas": [
+            "Las fechas de compras y conversaciones salen en la zona horaria del negocio."
+          ]
+        },
+        "conocimiento": {
+          "version": "1.1.0",
+          "notas": [
+            "Cuentas para pagar: PROTEO las muestra tal cual, con botón de copiar; nunca escribe números."
+          ]
+        },
+        "conversaciones": {
+          "version": "1.5.1",
+          "notas": [
+            "Los mensajes vuelven a aparecer al momento tras suspender el equipo o cambiar de red.",
+            "Las horas del hilo y de la lista salen en la zona horaria del negocio."
+          ]
+        },
+        "embudo": {
+          "version": "1.2.0",
+          "notas": [
+            "Leads calientes: criterios con puntos en Ajustes → Tableros, una columna del embudo y un vendedor asignado por reparto parejo mientras PROTEO sigue conversando.",
+            "Aviso al vendedor y, si no entra a tiempo en horario, a quien supervisa.",
+            "Se descarta un lead caliente con su motivo.",
+            "Empresas con color por tablero, en conversaciones, embudo, tareas y leads.",
+            "Al ganar una venta se puede anotar lo que se vendió."
+          ]
+        },
+        "flujos": {
+          "version": "0.5.2",
+          "notas": [
+            "Las fechas de los flujos y sus versiones salen en la zona horaria del negocio y en 12 horas."
+          ]
+        },
+        "formularios": {
+          "version": "1.0.1",
+          "notas": [
+            "Las fechas de los formularios y sus envíos salen en la zona horaria del negocio y en 12 horas."
+          ]
+        },
+        "meta": {
+          "version": "1.1.2",
+          "notas": [
+            "En Canales, la última copia de anuncios sale en la zona horaria del negocio."
+          ]
+        },
+        "modo_guia": {
+          "version": "1.0.0",
+          "notas": [
+            "Mapa del sitio, recorridos con el personaje y navegación en webs Astro.",
+            "Primera versión como módulo."
+          ]
+        },
+        "notas_voz": {
+          "version": "1.1.0",
+          "notas": [
+            "Las notas de voz que llegan mientras atiende una persona también se pasan a texto, para leerlas en el panel."
+          ]
+        },
+        "reportes": {
+          "version": "0.2.1",
+          "notas": [
+            "Las horas, «hoy» y «ayer», y las fechas del CSV salen en la zona horaria del negocio y en 12 horas."
+          ]
+        },
+        "tareas": {
+          "version": "1.4.2",
+          "notas": [
+            "Vencimientos, «hoy», los atajos, la rejilla de horas y el calendario usan la zona horaria del negocio, no la del computador de quien mira."
+          ]
+        },
+        "webhook_salida": {
+          "version": "1.0.0",
+          "notas": [
+            "Cada lead calificado (y cerrado) sale firmado, con reintentos.",
+            "Primera versión como módulo."
+          ]
+        }
+      }
+    },
+    {
       "version": "v1.17.0",
       "fecha": "2026-11-27T20:28:49Z",
       "imagen": "ghcr.io/openbox-co/proteo@sha256:af1f0a7006ec47d9b378f0059eb87423490651c532b46b388ac4f390d7078754",

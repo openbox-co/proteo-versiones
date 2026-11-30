@@ -5,7 +5,7 @@
       "id": "conversaciones",
       "nombre": "Conversaciones",
       "descripcion": "Bandeja para atender a las personas: notas internas, respuestas rápidas y avisos en vivo.",
-      "version": "1.5.0",
+      "version": "1.5.1",
       "requiere": [],
       "secciones": [
         "Conversaciones",
@@ -13,6 +13,14 @@
         "Etiquetas"
       ],
       "cambios": [
+        {
+          "version": "1.5.1",
+          "fecha": "2026-11-30",
+          "notas": [
+            "Los mensajes vuelven a aparecer al momento tras suspender el equipo o cambiar de red.",
+            "Las horas del hilo y de la lista salen en la zona horaria del negocio."
+          ]
+        },
         {
           "version": "1.5.0",
           "fecha": "2026-11-25",
@@ -104,7 +112,7 @@
       "id": "chat_web",
       "nombre": "Chat web",
       "descripcion": "El asistente en la web del negocio: widget, API de chat y probador.",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "requiere": [
         "conversaciones"
       ],
@@ -112,6 +120,13 @@
         "Chat (widget y probador)"
       ],
       "cambios": [
+        {
+          "version": "1.2.2",
+          "fecha": "2026-11-30",
+          "notas": [
+            "Lo que escribe el equipo llega al momento al visitante, también si PROTEO todavía atendía la conversación."
+          ]
+        },
         {
           "version": "1.2.1",
           "fecha": "2026-11-23",
@@ -204,7 +219,7 @@
       "id": "meta",
       "nombre": "WhatsApp, Instagram y Messenger",
       "descripcion": "El mismo asistente en los canales de Meta, con botones, listas y tarjetas.",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "requiere": [
         "conversaciones"
       ],
@@ -213,6 +228,13 @@
         "Plantilla para retomar en Conversaciones"
       ],
       "cambios": [
+        {
+          "version": "1.1.2",
+          "fecha": "2026-11-30",
+          "notas": [
+            "En Canales, la última copia de anuncios sale en la zona horaria del negocio."
+          ]
+        },
         {
           "version": "1.1.1",
           "fecha": "2026-11-23",
@@ -436,12 +458,19 @@
       "id": "tareas",
       "nombre": "Tareas",
       "descripcion": "Recordatorios y seguimientos del equipo, pegados a un lead o una conversación.",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "requiere": [],
       "secciones": [
         "Tareas"
       ],
       "cambios": [
+        {
+          "version": "1.4.2",
+          "fecha": "2026-11-30",
+          "notas": [
+            "Vencimientos, «hoy», los atajos, la rejilla de horas y el calendario usan la zona horaria del negocio, no la del computador de quien mira."
+          ]
+        },
         {
           "version": "1.4.1",
           "fecha": "2026-11-24",
@@ -494,12 +523,19 @@
       "id": "formularios",
       "nombre": "Formularios",
       "descripcion": "Formularios para la web: constructor, iframe, API y webhook de entrada.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "requiere": [],
       "secciones": [
         "Formularios"
       ],
       "cambios": [
+        {
+          "version": "1.0.1",
+          "fecha": "2026-11-30",
+          "notas": [
+            "Las fechas de los formularios y sus envíos salen en la zona horaria del negocio y en 12 horas."
+          ]
+        },
         {
           "version": "1.0.0",
           "fecha": "2026-11-19",
@@ -569,7 +605,7 @@
       "id": "flujos",
       "nombre": "Flujos",
       "descripcion": "Árboles de opciones y preguntas sin IA, armados en un lienzo, que atienden solos o cuando PROTEO los abre.",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "requiere": [
         "conversaciones"
       ],
@@ -577,6 +613,13 @@
         "Flujos"
       ],
       "cambios": [
+        {
+          "version": "0.5.2",
+          "fecha": "2026-11-30",
+          "notas": [
+            "Las fechas de los flujos y sus versiones salen en la zona horaria del negocio y en 12 horas."
+          ]
+        },
         {
           "version": "0.5.1",
           "fecha": "2026-11-19",
@@ -632,13 +675,21 @@
       "id": "agenda",
       "nombre": "Agenda",
       "descripcion": "Citas y llamadas con los clientes: horario de atención, días especiales, tipos de cita y Google Calendar u Outlook con Meet o Teams.",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "requiere": [],
       "secciones": [
         "Agenda",
         "Agenda, en Ajustes"
       ],
       "cambios": [
+        {
+          "version": "0.3.3",
+          "fecha": "2026-11-30",
+          "notas": [
+            "Las horas de las citas, los huecos y los días de la semana salen en la zona horaria del negocio, no en la del computador de quien mira.",
+            "Los avisos de citas dicen la hora del negocio, en español y en 12 horas."
+          ]
+        },
         {
           "version": "0.3.2",
           "fecha": "2026-11-24",
@@ -683,7 +734,7 @@
       "id": "clientes",
       "nombre": "Clientes",
       "descripcion": "Qué compró cada cliente y categorías por reglas: historial, modelo, rango de precio y más.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "requiere": [
         "conversaciones"
       ],
@@ -692,6 +743,13 @@
         "Lo que se vendió, al ganar en el embudo"
       ],
       "cambios": [
+        {
+          "version": "0.1.1",
+          "fecha": "2026-11-30",
+          "notas": [
+            "Las fechas de compras y conversaciones salen en la zona horaria del negocio."
+          ]
+        },
         {
           "version": "0.1.0",
           "fecha": "2026-11-23",
@@ -706,7 +764,7 @@
       "id": "reportes",
       "nombre": "Reportes",
       "descripcion": "El reporte de cada día o de un rango de fechas: ventas, leads calientes, vendedores, tareas y llamadas, en PDF o CSV.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "requiere": [
         "embudo"
       ],
@@ -714,6 +772,13 @@
         "Reportes"
       ],
       "cambios": [
+        {
+          "version": "0.2.1",
+          "fecha": "2026-11-30",
+          "notas": [
+            "Las horas, «hoy» y «ayer», y las fechas del CSV salen en la zona horaria del negocio y en 12 horas."
+          ]
+        },
         {
           "version": "0.2.0",
           "fecha": "2026-11-27",
