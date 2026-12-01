@@ -235,7 +235,7 @@
       "id": "meta",
       "nombre": "WhatsApp, Instagram y Messenger",
       "descripcion": "El mismo asistente en los canales de Meta, con botones, listas y tarjetas.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "requiere": [
         "conversaciones"
       ],
@@ -244,6 +244,13 @@
         "Plantilla para retomar en Conversaciones"
       ],
       "cambios": [
+        {
+          "version": "1.2.1",
+          "fecha": "2026-12-01",
+          "notas": [
+            "PROTEO mira las fotos que manda el cliente aunque lleguen sin texto, y responde a lo que muestran (por ejemplo, busca el producto en el catálogo). Antes solo le preguntaba qué quería saber de ella."
+          ]
+        },
         {
           "version": "1.2.0",
           "fecha": "2026-11-30",
@@ -418,7 +425,7 @@
       "id": "embudo",
       "nombre": "Embudo y tableros",
       "descripcion": "Etapas de venta, varios tableros, cierres y cifras.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "requiere": [
         "conversaciones"
       ],
@@ -428,6 +435,13 @@
         "Leads calientes, en Tableros"
       ],
       "cambios": [
+        {
+          "version": "1.2.1",
+          "fecha": "2026-12-01",
+          "notas": [
+            "Con turnos activos, un lead caliente solo se asigna a un vendedor que está disponible; quien ya lo tenía lo conserva aunque salga de turno."
+          ]
+        },
         {
           "version": "1.2.0",
           "fecha": "2026-11-23",
