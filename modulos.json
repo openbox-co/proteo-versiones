@@ -121,7 +121,7 @@
       "id": "chat_web",
       "nombre": "Chat web",
       "descripcion": "El asistente en la web del negocio: widget, API de chat y probador.",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "requiere": [
         "conversaciones"
       ],
@@ -129,6 +129,14 @@
         "Chat (widget y probador)"
       ],
       "cambios": [
+        {
+          "version": "1.3.1",
+          "fecha": "2026-12-01",
+          "notas": [
+            "Al pasar la conversación a una persona, PROTEO sabe la hora del negocio y puede despedirse distinto fuera de horario.",
+            "El aviso al pasarla dice «Pasé tu conversación al equipo.» (antes prometía que ya la atendía alguien, aunque fuera de noche)."
+          ]
+        },
         {
           "version": "1.3.0",
           "fecha": "2026-11-30",
