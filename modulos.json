@@ -5,7 +5,7 @@
       "id": "conversaciones",
       "nombre": "Conversaciones",
       "descripcion": "Bandeja para atender a las personas: notas internas, respuestas rápidas y avisos en vivo.",
-      "version": "1.8.0",
+      "version": "1.8.1",
       "requiere": [],
       "secciones": [
         "Conversaciones",
@@ -13,6 +13,13 @@
         "Etiquetas"
       ],
       "cambios": [
+        {
+          "version": "1.8.1",
+          "fecha": "2026-12-03",
+          "notas": [
+            "La ubicación que manda el cliente sale en un mapa de OpenStreetMap (gratis, sin clave) que se puede mover y acercar; debajo, «Cómo llegar» abre Google Maps."
+          ]
+        },
         {
           "version": "1.8.0",
           "fecha": "2026-12-03",
