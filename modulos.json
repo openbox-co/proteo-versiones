@@ -135,7 +135,7 @@
       "id": "chat_web",
       "nombre": "Chat web",
       "descripcion": "El asistente en la web del negocio: widget, API de chat y probador.",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "requiere": [
         "conversaciones"
       ],
@@ -143,6 +143,15 @@
         "Chat (widget y probador)"
       ],
       "cambios": [
+        {
+          "version": "1.5.0",
+          "fecha": "2026-12-03",
+          "notas": [
+            "PROTEO responde más corto (una o dos frases y una sola pregunta) y sin sonar a sistema: ya no habla del catálogo, de las políticas ni de «no tengo esa información»; dice «ahora mismo no lo tenemos» o «déjame verificarlo».",
+            "Si le preguntan un detalle de un producto que no tiene, dice que lo verifica y pasa la conversación al equipo.",
+            "Cuando el cliente anuncia que va a pasar por la tienda, le da la dirección (de las políticas), le ofrece una cita en tienda si la agenda tiene un tipo presencial y, si no, deja una tarea «Visita a tienda» para el día que dijo. A quien cuenta que ya estuvo no se lo ofrece."
+          ]
+        },
         {
           "version": "1.4.0",
           "fecha": "2026-12-03",
@@ -271,7 +280,7 @@
       "id": "meta",
       "nombre": "WhatsApp, Instagram y Messenger",
       "descripcion": "El mismo asistente en los canales de Meta, con botones, listas y tarjetas.",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "requiere": [
         "conversaciones"
       ],
@@ -280,6 +289,13 @@
         "Plantilla para retomar en Conversaciones"
       ],
       "cambios": [
+        {
+          "version": "1.2.3",
+          "fecha": "2026-12-03",
+          "notas": [
+            "Por WhatsApp, PROTEO ya no le pide al cliente su número: el equipo le escribe por el mismo chat."
+          ]
+        },
         {
           "version": "1.2.2",
           "fecha": "2026-12-02",

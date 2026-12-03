@@ -2,6 +2,115 @@
   "canal": "estable",
   "versiones": [
     {
+      "version": "v1.19.7",
+      "fecha": "2026-12-03T14:23:51Z",
+      "imagen": "ghcr.io/openbox-co/proteo@sha256:07d73712bc2044e20e7419604abe1f8f0cd9ea3b35fe3cc95be10218e21d4a6c",
+      "vuelta_atras": true,
+      "seguridad": false,
+      "notas": "PROTEO habla corto y como persona, pasa al equipo cuando le falta un dato y atiende a quien anuncia una visita a la tienda (dirección, cita o tarea).",
+      "modulos": {
+        "agenda": {
+          "version": "0.3.3",
+          "notas": [
+            "Las horas de las citas, los huecos y los días de la semana salen en la zona horaria del negocio, no en la del computador de quien mira.",
+            "Los avisos de citas dicen la hora del negocio, en español y en 12 horas."
+          ]
+        },
+        "campanas": {
+          "version": "1.1.1",
+          "notas": [
+            "Las conversiones de cada cuenta se configuran en un diálogo; la página muestra si están activas."
+          ]
+        },
+        "catalogo": {
+          "version": "1.1.0",
+          "notas": [
+            "Haiku describe la foto de cada producto una vez y esa descripción entra en la búsqueda; también se busca por las palabras de la URL y fuera de la categoría pedida si allí coincide mejor."
+          ]
+        },
+        "chat_web": {
+          "version": "1.5.0",
+          "notas": [
+            "PROTEO responde más corto y sin sonar a sistema; si le falta un detalle dice que lo verifica y pasa al equipo; a quien anuncia una visita a la tienda le da la dirección y le ofrece cita o le deja una tarea."
+          ]
+        },
+        "clientes": {
+          "version": "0.1.1",
+          "notas": [
+            "Las fechas de compras y conversaciones salen en la zona horaria del negocio."
+          ]
+        },
+        "conocimiento": {
+          "version": "1.1.0",
+          "notas": [
+            "Cuentas para pagar: PROTEO las muestra tal cual, con botón de copiar; nunca escribe números."
+          ]
+        },
+        "conversaciones": {
+          "version": "1.7.0",
+          "notas": [
+            "El filtro «Todas» ordena solo por la conversación más reciente: las que atiende PROTEO salen mezcladas con las del equipo, no después."
+          ]
+        },
+        "embudo": {
+          "version": "1.2.1",
+          "notas": [
+            "Con turnos activos, un lead caliente solo se asigna a un vendedor que está disponible; quien ya lo tenía lo conserva aunque salga de turno."
+          ]
+        },
+        "flujos": {
+          "version": "0.5.2",
+          "notas": [
+            "Las fechas de los flujos y sus versiones salen en la zona horaria del negocio y en 12 horas."
+          ]
+        },
+        "formularios": {
+          "version": "1.0.1",
+          "notas": [
+            "Las fechas de los formularios y sus envíos salen en la zona horaria del negocio y en 12 horas."
+          ]
+        },
+        "meta": {
+          "version": "1.2.3",
+          "notas": [
+            "Por WhatsApp, PROTEO no le pide su número al cliente: el equipo le escribe por el mismo chat."
+          ]
+        },
+        "modo_guia": {
+          "version": "1.0.0",
+          "notas": [
+            "Mapa del sitio, recorridos con el personaje y navegación en webs Astro.",
+            "Primera versión como módulo."
+          ]
+        },
+        "notas_voz": {
+          "version": "1.1.0",
+          "notas": [
+            "Las notas de voz que llegan mientras atiende una persona también se pasan a texto, para leerlas en el panel."
+          ]
+        },
+        "reportes": {
+          "version": "0.2.1",
+          "notas": [
+            "Las horas, «hoy» y «ayer», y las fechas del CSV salen en la zona horaria del negocio y en 12 horas."
+          ]
+        },
+        "tareas": {
+          "version": "1.4.2",
+          "notas": [
+            "Vencimientos, «hoy», los atajos, la rejilla de horas y el calendario usan la zona horaria del negocio, no la del computador de quien mira."
+          ]
+        },
+        "webhook_salida": {
+          "version": "1.0.0",
+          "notas": [
+            "Cada lead calificado (y cerrado) sale firmado, con reintentos.",
+            "Primera versión como módulo."
+          ]
+        }
+      }
+    },
+    {
       "version": "v1.19.6",
       "fecha": "2026-12-03T13:36:57Z",
       "imagen": "ghcr.io/openbox-co/proteo@sha256:e2744b9e2604b285bdc458e99d5f9cb391c1c9705394e48dda73e5db5735c5f7",
