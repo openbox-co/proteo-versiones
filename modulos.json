@@ -785,12 +785,19 @@
       "id": "webhook_salida",
       "nombre": "Webhook de salida",
       "descripcion": "Manda cada lead calificado, firmado, al sistema del negocio.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "requiere": [],
       "secciones": [
         "Webhook de salida, en Integraciones"
       ],
       "cambios": [
+        {
+          "version": "1.0.1",
+          "fecha": "2026-12-10",
+          "notas": [
+            "Lee también, sin red interna ni redirecciones, los datos públicos de los clientes de IA (MCP). El webhook no cambia."
+          ]
+        },
         {
           "version": "1.0.0",
           "fecha": "2026-11-19",
