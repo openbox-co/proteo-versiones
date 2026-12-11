@@ -3,7 +3,7 @@
   "versiones": [
     {
       "version": "v1.25.1",
-      "fecha": "2026-12-11T16:32:42Z",
+      "fecha": "2026-12-11T16:37:55Z",
       "imagen": "ghcr.io/openbox-co/proteo@sha256:be9b30766a80a63a9caaf33c0df9534fdd65d4db8bb6ab357a35ab8692bba61a",
       "vuelta_atras": true,
       "seguridad": false,
