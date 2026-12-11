@@ -5,7 +5,7 @@
       "id": "conversaciones",
       "nombre": "Conversaciones",
       "descripcion": "Bandeja para atender a las personas: notas internas, respuestas rápidas y avisos en vivo.",
-      "version": "1.9.0",
+      "version": "1.10.0",
       "requiere": [],
       "secciones": [
         "Conversaciones",
@@ -13,6 +13,14 @@
         "Etiquetas"
       ],
       "cambios": [
+        {
+          "version": "1.10.0",
+          "fecha": "2026-12-11",
+          "notas": [
+            "Filtro «Pasan por tienda»: las conversaciones en que el cliente dijo que pasará por la tienda o el local, con su etiqueta (color en Ajustes → Etiquetas).",
+            "Cada conversación dice si ya pasó el plazo para escribirle al cliente y si aún se puede retomar con la plantilla de WhatsApp."
+          ]
+        },
         {
           "version": "1.9.0",
           "fecha": "2026-12-10",
@@ -174,7 +182,7 @@
       "id": "chat_web",
       "nombre": "Chat web",
       "descripcion": "El asistente en la web del negocio: widget, API de chat y probador.",
-      "version": "1.7.0",
+      "version": "1.8.0",
       "requiere": [
         "conversaciones"
       ],
@@ -182,6 +190,13 @@
         "Chat (widget y probador)"
       ],
       "cambios": [
+        {
+          "version": "1.8.0",
+          "fecha": "2026-12-11",
+          "notas": [
+            "PROTEO anota cuando el cliente dice que va a pasar por la tienda o el local (`anotar_visita_tienda`), con cuándo dijo que irá."
+          ]
+        },
         {
           "version": "1.7.0",
           "fecha": "2026-12-10",
@@ -578,7 +593,7 @@
       "id": "embudo",
       "nombre": "Embudo y tableros",
       "descripcion": "Etapas de venta, varios tableros, cierres y cifras.",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "requiere": [
         "conversaciones"
       ],
@@ -588,6 +603,15 @@
         "Leads calientes, en Tableros"
       ],
       "cambios": [
+        {
+          "version": "1.4.0",
+          "fecha": "2026-12-11",
+          "notas": [
+            "Columna «PROTEO» antes de «Por atender», con las conversaciones que atiende el bot (solo para quien ve todo).",
+            "Columna «Chat cerrado» antes de los cierres: las abiertas a las que ya no se puede escribir (24 h sin mensajes del cliente; 7 días en Instagram y Messenger con la etiqueta de agente humano). Si el cliente vuelve a escribir, vuelven solas a su etapa.",
+            "Las tarjetas muestran «Pasa por tienda»."
+          ]
+        },
         {
           "version": "1.3.0",
           "fecha": "2026-12-10",
