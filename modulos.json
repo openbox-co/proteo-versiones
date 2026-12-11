@@ -5,7 +5,7 @@
       "id": "conversaciones",
       "nombre": "Conversaciones",
       "descripcion": "Bandeja para atender a las personas: notas internas, respuestas rápidas y avisos en vivo.",
-      "version": "1.10.0",
+      "version": "1.10.1",
       "requiere": [],
       "secciones": [
         "Conversaciones",
@@ -13,6 +13,13 @@
         "Etiquetas"
       ],
       "cambios": [
+        {
+          "version": "1.10.1",
+          "fecha": "2026-12-11",
+          "notas": [
+            "Los avisos en vivo del panel solo se abren con la sesión del panel, nunca con un token de API."
+          ]
+        },
         {
           "version": "1.10.0",
           "fecha": "2026-12-11",
