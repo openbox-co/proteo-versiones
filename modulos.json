@@ -677,7 +677,7 @@
       "id": "cotizaciones",
       "nombre": "Cotizaciones",
       "descripcion": "El asistente arma cotizaciones con número, impuestos y total a partir de tus tablas, solas o con aprobación.",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "requiere": [
         "tablas"
       ],
@@ -686,6 +686,13 @@
         "Ajustes de cotizaciones"
       ],
       "cambios": [
+        {
+          "version": "0.4.1",
+          "fecha": "2026-12-12",
+          "notas": [
+            "Crear un tipo de cotización va por pasos (qué cotiza, partidas, precios, cómo se ve y envío) en una ventana ancha, con la vista previa al lado que se actualiza sola. Al editar se salta a cualquier paso y se guarda desde cualquiera."
+          ]
+        },
         {
           "version": "0.4.0",
           "fecha": "2026-12-12",
