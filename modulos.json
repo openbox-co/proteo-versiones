@@ -5,7 +5,7 @@
       "id": "conversaciones",
       "nombre": "Conversaciones",
       "descripcion": "Bandeja para atender a las personas: notas internas, respuestas rápidas y avisos en vivo.",
-      "version": "1.10.1",
+      "version": "1.11.0",
       "requiere": [],
       "secciones": [
         "Conversaciones",
@@ -13,6 +13,14 @@
         "Etiquetas"
       ],
       "cambios": [
+        {
+          "version": "1.11.0",
+          "fecha": "2026-12-11",
+          "notas": [
+            "Cada conversación de la lista dice de qué anuncio o campaña llegó.",
+            "Filtro «Campaña o anuncio» en la lista y en el embudo (`conversaciones.origenes`)."
+          ]
+        },
         {
           "version": "1.10.1",
           "fecha": "2026-12-11",
@@ -610,7 +618,7 @@
       "id": "embudo",
       "nombre": "Embudo y tableros",
       "descripcion": "Etapas de venta, varios tableros, cierres y cifras.",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "requiere": [
         "conversaciones"
       ],
@@ -620,6 +628,13 @@
         "Leads calientes, en Tableros"
       ],
       "cambios": [
+        {
+          "version": "1.5.0",
+          "fecha": "2026-12-11",
+          "notas": [
+            "Las tarjetas del embudo muestran el anuncio o la campaña de que llegó cada conversación."
+          ]
+        },
         {
           "version": "1.4.0",
           "fecha": "2026-12-11",
@@ -791,13 +806,21 @@
       "id": "campanas",
       "nombre": "Campañas",
       "descripcion": "De qué anuncio llegó cada persona, el gasto de Meta y el retorno.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "requiere": [],
       "secciones": [
         "Campañas",
         "Cuenta publicitaria, en Canales"
       ],
       "cambios": [
+        {
+          "version": "1.2.0",
+          "fecha": "2026-12-11",
+          "notas": [
+            "Cada lead y cada conversación traen el nombre corto de su anuncio («Campaña · Anuncio»); sin cuenta publicitaria conectada, el titular del anuncio.",
+            "La lista de Leads muestra el anuncio y se filtra por campaña o anuncio."
+          ]
+        },
         {
           "version": "1.1.1",
           "fecha": "2026-11-21",

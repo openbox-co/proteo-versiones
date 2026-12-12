@@ -2,6 +2,120 @@
   "canal": "estable",
   "versiones": [
     {
+      "version": "v1.28.0",
+      "fecha": "2026-12-12T00:00:38Z",
+      "imagen": "ghcr.io/openbox-co/proteo@sha256:0f5b8c2a575974b5f557df2ce72f13040d4852ac38ff0ca18d302d3c483e94c8",
+      "vuelta_atras": true,
+      "seguridad": false,
+      "notas": "Cada lead y cada conversación dicen de qué anuncio o campaña llegaron: en la lista de Leads, en la de Conversaciones y en las tarjetas del embudo. Nuevo filtro «Campaña o anuncio» en las tres. Sin cuenta publicitaria conectada, el anuncio se nombra con su titular.",
+      "modulos": {
+        "agenda": {
+          "version": "0.3.3",
+          "notas": [
+            "Las horas de las citas, los huecos y los días de la semana salen en la zona horaria del negocio, no en la del computador de quien mira.",
+            "Los avisos de citas dicen la hora del negocio, en español y en 12 horas."
+          ]
+        },
+        "campanas": {
+          "version": "1.2.0",
+          "notas": [
+            "Cada lead y cada conversación traen el nombre corto de su anuncio («Campaña · Anuncio»); sin cuenta publicitaria conectada, el titular del anuncio.",
+            "La lista de Leads muestra el anuncio y se filtra por campaña o anuncio."
+          ]
+        },
+        "catalogo": {
+          "version": "1.1.0",
+          "notas": [
+            "Haiku describe la foto de cada producto una vez (qué es, colores, formas, detalles) y esa descripción, el «aspecto», entra en la búsqueda.",
+            "También se busca por las palabras de la URL del producto.",
+            "Si lo que se busca coincide mejor con productos de otra categoría que la pedida, esos salen primero y se avisa."
+          ]
+        },
+        "chat_web": {
+          "version": "1.8.0",
+          "notas": [
+            "PROTEO anota cuando el cliente dice que va a pasar por la tienda o el local (`anotar_visita_tienda`), con cuándo dijo que irá."
+          ]
+        },
+        "clientes": {
+          "version": "0.1.2",
+          "notas": [
+            "Desde la ficha del cliente se pueden borrar para siempre los datos de una persona que lo pide."
+          ]
+        },
+        "conocimiento": {
+          "version": "1.1.0",
+          "notas": [
+            "Cuentas para pagar: PROTEO las muestra tal cual, con botón de copiar; nunca escribe números."
+          ]
+        },
+        "conversaciones": {
+          "version": "1.11.0",
+          "notas": [
+            "Cada conversación de la lista dice de qué anuncio o campaña llegó.",
+            "Filtro «Campaña o anuncio» en la lista y en el embudo (`conversaciones.origenes`)."
+          ]
+        },
+        "embudo": {
+          "version": "1.5.0",
+          "notas": [
+            "Las tarjetas del embudo muestran el anuncio o la campaña de que llegó cada conversación."
+          ]
+        },
+        "flujos": {
+          "version": "0.5.3",
+          "notas": [
+            "Cuando termina un flujo que envió una persona, la conversación vuelve a ella sin contar como en espera."
+          ]
+        },
+        "formularios": {
+          "version": "1.0.1",
+          "notas": [
+            "Las fechas de los formularios y sus envíos salen en la zona horaria del negocio y en 12 horas."
+          ]
+        },
+        "meta": {
+          "version": "1.4.0",
+          "notas": [
+            "PROTEO espera a que el cliente termine de escribir: cada mensaje nuevo reinicia la espera (10 s por defecto, hasta 45 s desde el primero), lee todos los mensajes juntos y responde una sola vez.",
+            "Muestra «escribiendo» al menos unos segundos antes de la respuesta (3 por defecto).",
+            "Si el cliente toca un botón o va por un flujo, responde enseguida.",
+            "La espera y la pausa se cambian en Canales → Tiempo de respuesta."
+          ]
+        },
+        "modo_guia": {
+          "version": "1.0.1",
+          "notas": [
+            "El personaje pesa menos en la web del cliente, con las mismas caras."
+          ]
+        },
+        "notas_voz": {
+          "version": "1.1.0",
+          "notas": [
+            "Las notas de voz que llegan mientras atiende una persona también se pasan a texto, para leerlas en el panel."
+          ]
+        },
+        "reportes": {
+          "version": "0.2.1",
+          "notas": [
+            "Las horas, «hoy» y «ayer», y las fechas del CSV salen en la zona horaria del negocio y en 12 horas."
+          ]
+        },
+        "tareas": {
+          "version": "1.4.2",
+          "notas": [
+            "Vencimientos, «hoy», los atajos, la rejilla de horas y el calendario usan la zona horaria del negocio, no la del computador de quien mira."
+          ]
+        },
+        "webhook_salida": {
+          "version": "1.0.1",
+          "notas": [
+            "Lee también, sin red interna ni redirecciones, los datos públicos de los clientes de IA (MCP). El webhook no cambia."
+          ]
+        }
+      }
+    },
+    {
       "version": "v1.27.0",
       "fecha": "2026-12-11T20:34:46Z",
       "imagen": "ghcr.io/openbox-co/proteo@sha256:4c5bc0083a5eca6c1ca385aa80a55c39b8bf48f5415fb1a7514827c3c6a29ac5",
