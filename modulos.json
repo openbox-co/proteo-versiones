@@ -5,7 +5,7 @@
       "id": "conversaciones",
       "nombre": "Conversaciones",
       "descripcion": "Bandeja para atender a las personas: notas internas, respuestas rápidas y avisos en vivo.",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "requiere": [],
       "secciones": [
         "Conversaciones",
@@ -13,6 +13,13 @@
         "Etiquetas"
       ],
       "cambios": [
+        {
+          "version": "1.12.0",
+          "fecha": "2026-12-12",
+          "notas": [
+            "En el panel lateral de la conversación, sus cotizaciones y el botón «Nueva cotización» (módulo Cotizaciones)."
+          ]
+        },
         {
           "version": "1.11.0",
           "fecha": "2026-12-11",
@@ -197,7 +204,7 @@
       "id": "chat_web",
       "nombre": "Chat web",
       "descripcion": "El asistente en la web del negocio: widget, API de chat y probador.",
-      "version": "1.8.0",
+      "version": "1.9.0",
       "requiere": [
         "conversaciones"
       ],
@@ -205,6 +212,13 @@
         "Chat (widget y probador)"
       ],
       "cambios": [
+        {
+          "version": "1.9.0",
+          "fecha": "2026-12-12",
+          "notas": [
+            "Con el módulo Tablas, el asistente consulta las tablas de datos del negocio (`consultar_tabla`) y da sus cifras tal cual."
+          ]
+        },
         {
           "version": "1.8.0",
           "fecha": "2026-12-11",
@@ -378,7 +392,7 @@
       "id": "meta",
       "nombre": "WhatsApp, Instagram y Messenger",
       "descripcion": "El mismo asistente en los canales de Meta, con botones, listas y tarjetas.",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "requiere": [
         "conversaciones"
       ],
@@ -387,6 +401,13 @@
         "Plantilla para retomar en Conversaciones"
       ],
       "cambios": [
+        {
+          "version": "1.5.0",
+          "fecha": "2026-12-12",
+          "notas": [
+            "Las cotizaciones que PROTEO arma y salen solas llegan detrás de su respuesta como PDF (módulo Cotizaciones)."
+          ]
+        },
         {
           "version": "1.4.0",
           "fecha": "2026-12-11",
@@ -546,13 +567,20 @@
       "id": "catalogo",
       "nombre": "Catálogo",
       "descripcion": "Productos desde un CSV o la base de la tienda, con búsqueda y precio verificado en vivo.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "requiere": [],
       "secciones": [
         "Catálogo",
         "Enviar un producto, en Conversaciones"
       ],
       "cambios": [
+        {
+          "version": "1.1.1",
+          "fecha": "2026-12-12",
+          "notas": [
+            "Los filtros de la búsqueda se arman con la misma pieza que usan las tablas de datos; la búsqueda no cambia."
+          ]
+        },
         {
           "version": "1.1.0",
           "fecha": "2026-12-03",
@@ -610,6 +638,90 @@
           "notas": [
             "Políticas y preguntas frecuentes que el asistente consulta antes de dar una condición.",
             "Primera versión como módulo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tablas",
+      "nombre": "Tablas",
+      "descripcion": "Tablas de datos (tarifas, precios, recargos…) que el asistente consulta para responder con cifras exactas.",
+      "version": "0.2.0",
+      "requiere": [],
+      "secciones": [
+        "Tablas"
+      ],
+      "cambios": [
+        {
+          "version": "0.2.0",
+          "fecha": "2026-12-12",
+          "notas": [
+            "Fuente de cada tabla: a mano, una base Postgres del cliente (consulta de solo lectura escrita en el panel) o una API REST (GET con cabeceras, autenticación Bearer, clave en cabecera o Basic, paginación por página o por cursor, ruta de las filas y mapeo de columnas). Las credenciales van cifradas.",
+            "Se sincroniza sola cada 15 minutos, cada hora, cada 6 horas o una vez al día, y con «Sincronizar ahora». Actualiza por las columnas clave y quita lo que ya no viene; si la fuente falla o no trae filas, la tabla no se toca. Se ve la última sincronización (o su error).",
+            "«Probar» trae una muestra sin guardar: las rutas de la respuesta para el mapeo y las primeras filas ya convertidas.",
+            "Con fuente, las filas no se editan ni se importan a mano."
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "fecha": "2026-12-12",
+          "notas": [
+            "Tablas de datos del negocio: columnas con su tipo (texto, número, monto, sí/no o lista), cuáles identifican la fila y por cuáles puede filtrar el asistente.",
+            "Filas a mano o importadas de un CSV (por encabezado; actualiza por las columnas clave y, si se pide, quita las que no vinieron).",
+            "El asistente las consulta con `consultar_tabla`: condiciones sobre las columnas filtrables y palabras, hasta 20 filas, y da las cifras tal cual."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cotizaciones",
+      "nombre": "Cotizaciones",
+      "descripcion": "El asistente arma cotizaciones con número, impuestos y total a partir de tus tablas, solas o con aprobación.",
+      "version": "0.4.0",
+      "requiere": [
+        "tablas"
+      ],
+      "secciones": [
+        "Cotizaciones",
+        "Ajustes de cotizaciones"
+      ],
+      "cambios": [
+        {
+          "version": "0.4.0",
+          "fecha": "2026-12-12",
+          "notas": [
+            "El cliente acepta o rechaza la cotización desde su enlace (con el motivo, si quiere); el equipo también puede anotarlo. Queda una nota en la conversación y, si la aceptó, una tarea para cerrar la venta.",
+            "Un día antes de vencer, una tarea para darle seguimiento; al vencer sin respuesta, una nota en la conversación.",
+            "Probador en el tipo de cotización: con una conversación inventada dice si se ofrecería, cuánto daría y si esperaría aprobación."
+          ]
+        },
+        {
+          "version": "0.3.0",
+          "fecha": "2026-12-12",
+          "notas": [
+            "La cotización le llega al cliente por su canal (WhatsApp, Instagram, Messenger o el chat de la web) como PDF, con el total y el enlace: detrás de la respuesta de PROTEO si sale sola, o al aprobarla, armarla una persona o reenviarla. Queda anotado si llegó o por qué no (por ejemplo, fuera de la ventana de 24 h).",
+            "Desde la conversación: ver sus cotizaciones y armar una nueva eligiendo filas de las tablas. En el lead, sus cotizaciones.",
+            "Webhook de salida: evento `cotizacion.enviada` con la cotización y su enlace."
+          ]
+        },
+        {
+          "version": "0.2.0",
+          "fecha": "2026-12-12",
+          "notas": [
+            "Plantillas de diseño: tres oficiales en el binario (Clásica, Moderna y Servicios profesionales) y las a medida que sube el técnico (`proteo-cotizacion/1`). Cada tipo fija la versión de su plantilla y llena los datos que pide (teléfono, RNC, condiciones…).",
+            "Vista previa del tipo con datos de ejemplo.",
+            "Enlace público de cada cotización (`/c/…`, imposible de adivinar, sin JavaScript) con su PDF, con el logo y el color de la marca."
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "fecha": "2026-12-12",
+          "notas": [
+            "Tipos de cotización del negocio: de qué tablas salen las partidas, la columna del precio, la unidad y los multiplicadores (noches, personas), impuestos, descuentos por tramos, cargos fijos, validez y prefijo del número.",
+            "Cada tipo dice si sus cotizaciones salen solas o con aprobación, y con «aprobar si» solo esperan las que cumplen (total > 50000).",
+            "PROTEO elige el tipo según la conversación: reglas fijas («usar si»: canal, segmento, datos de la ficha) y, entre los que quedan, su «cuándo usarlo». El servidor comprueba que las filas sean de las tablas del tipo.",
+            "`armar_cotizacion`: PROTEO elige filas y cantidades; el precio sale de la fila y el total lo calcula el servidor. Hasta 3 por conversación por hora.",
+            "Página Cotizaciones: lista con filtros, aprobar, corregir cantidades, anular y reenviar."
           ]
         }
       ]
@@ -806,13 +918,21 @@
       "id": "campanas",
       "nombre": "Campañas",
       "descripcion": "De qué anuncio llegó cada persona, el gasto de Meta y el retorno.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "requiere": [],
       "secciones": [
         "Campañas",
         "Cuenta publicitaria, en Canales"
       ],
       "cambios": [
+        {
+          "version": "1.3.0",
+          "fecha": "2026-12-12",
+          "notas": [
+            "El filtro «Campaña o anuncio» junta los anuncios sin nombre de Meta que tienen el mismo titular («The Holiday Edit 2026 · 39 anuncios»), y todos los de catálogo en «Anuncio de catálogo».",
+            "Los anuncios de catálogo ya no salen con la plantilla de Meta (`{{product.name}}`) como nombre."
+          ]
+        },
         {
           "version": "1.2.0",
           "fecha": "2026-12-11",
@@ -849,12 +969,26 @@
       "id": "webhook_salida",
       "nombre": "Webhook de salida",
       "descripcion": "Manda cada lead calificado, firmado, al sistema del negocio.",
-      "version": "1.0.1",
+      "version": "1.2.0",
       "requiere": [],
       "secciones": [
         "Webhook de salida, en Integraciones"
       ],
       "cambios": [
+        {
+          "version": "1.2.0",
+          "fecha": "2026-12-12",
+          "notas": [
+            "Eventos nuevos `cotizacion.aceptada`, `cotizacion.rechazada` y `cotizacion.vencida` (módulo Cotizaciones)."
+          ]
+        },
+        {
+          "version": "1.1.0",
+          "fecha": "2026-12-12",
+          "notas": [
+            "Evento nuevo `cotizacion.enviada`, con la cotización y su enlace público (módulo Cotizaciones). Los eventos del lead no cambian."
+          ]
+        },
         {
           "version": "1.0.1",
           "fecha": "2026-12-10",
