@@ -5,7 +5,7 @@
       "id": "conversaciones",
       "nombre": "Conversaciones",
       "descripcion": "Bandeja para atender a las personas: notas internas, respuestas rápidas y avisos en vivo.",
-      "version": "1.12.0",
+      "version": "1.14.0",
       "requiere": [],
       "secciones": [
         "Conversaciones",
@@ -13,6 +13,20 @@
         "Etiquetas"
       ],
       "cambios": [
+        {
+          "version": "1.14.0",
+          "fecha": "2026-12-14",
+          "notas": [
+            "«Enviar un producto» busca y manda solo productos del catálogo de la marca de la conversación (la del número por el que escribió el cliente)."
+          ]
+        },
+        {
+          "version": "1.13.0",
+          "fecha": "2026-12-13",
+          "notas": [
+            "El hilo muestra como imagen las fotos de productos que manda el asistente desde la tienda conectada."
+          ]
+        },
         {
           "version": "1.12.0",
           "fecha": "2026-12-12",
@@ -204,7 +218,7 @@
       "id": "chat_web",
       "nombre": "Chat web",
       "descripcion": "El asistente en la web del negocio: widget, API de chat y probador.",
-      "version": "1.9.0",
+      "version": "1.16.0",
       "requiere": [
         "conversaciones"
       ],
@@ -212,6 +226,78 @@
         "Chat (widget y probador)"
       ],
       "cambios": [
+        {
+          "version": "1.16.0",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Marcas: el asistente sabe de qué marca es cada conversación (la del número por el que escribió el cliente) y solo busca, muestra, verifica y lleva a productos del catálogo de esa marca; las categorías de sus instrucciones son las de ese catálogo. Sin marcas, nada cambia.",
+            "Pack por marca: el asistente atiende cada conversación con el pack de la marca de su canal (o, si la marca no tiene uno activo, el del negocio). Sin marcas, nada cambia."
+          ]
+        },
+        {
+          "version": "1.15.0",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Evento público `proteo:preguntar` (`detail: {texto}`): la página abre el chat y manda una pregunta (por ejemplo desde una calculadora o un buscador de guías) sin tocar el interior del widget. El widget marca el evento como atendido; sale como un mensaje del visitante, con el mismo largo máximo."
+          ]
+        },
+        {
+          "version": "1.14.0",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Con el módulo Sistemas conectados, el asistente recibe una herramienta por cada consulta en vivo activa (rastrear un envío, ver un trámite), con el nombre y la descripción que escribió el negocio. Sin consultas, sus instrucciones y herramientas no cambian."
+          ]
+        },
+        {
+          "version": "1.13.1",
+          "fecha": "2026-12-14",
+          "notas": [
+            "El asistente tiene la herramienta `estimar_cotizacion` cuando algún tipo de cotización activo da estimados (Cotizaciones 0.5.0). Sin tipos así, sus herramientas no cambian."
+          ]
+        },
+        {
+          "version": "1.13.0",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Modo demo (licencia de demostración): el widget muestra un aviso fijo bajo la cabecera, los mensajes llegan hasta 500 caracteres, cada IP abre hasta 20 conversaciones al día y, si la demo gastó su tope diario de IA, el chat responde que descansa hasta mañana sin llamar al modelo."
+          ]
+        },
+        {
+          "version": "1.12.2",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Cuando el asistente puede registrar pedidos en la tienda, tiene 12 vueltas por mensaje en vez de 6: cerrar una compra (producto, cliente, catálogo, enlace y pedido) no cabía y el visitante recibía «Me estoy enredando» aunque el pedido ya estuviera hecho.",
+            "Si aun así se agotan las vueltas, el asistente conserva en su memoria lo que sus herramientas ya hicieron y no lo repite en el mensaje siguiente."
+          ]
+        },
+        {
+          "version": "1.12.1",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Prepara el aviso de los pedidos de la tienda conectada (sin cambios para quien conversa)."
+          ]
+        },
+        {
+          "version": "1.12.0",
+          "fecha": "2026-12-13",
+          "notas": [
+            "Con la tienda conectada, el asistente puede armar un catálogo, mandar su enlace y registrar el pedido de quien conversa, solo con lo de esa conversación."
+          ]
+        },
+        {
+          "version": "1.11.0",
+          "fecha": "2026-12-13",
+          "notas": [
+            "Nuevo bloque «imagen»: el chat y el probador del panel muestran las fotos de los productos de la tienda conectada como imágenes."
+          ]
+        },
+        {
+          "version": "1.10.0",
+          "fecha": "2026-12-13",
+          "notas": [
+            "Con el módulo Tienda conectada, el asistente consulta en vivo los productos, precios, tallas, colores, existencias y catálogos de la tienda (`tienda_*`) y no da una cifra que no venga de ella. Por ahora solo lectura."
+          ]
+        },
         {
           "version": "1.9.0",
           "fecha": "2026-12-12",
@@ -363,7 +449,7 @@
       "id": "modo_guia",
       "nombre": "Modo guía",
       "descripcion": "El asistente lleva al visitante por la web: mapa del sitio, recorridos y personaje.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "requiere": [
         "chat_web"
       ],
@@ -371,6 +457,13 @@
         "Mapa del sitio, en Chat"
       ],
       "cambios": [
+        {
+          "version": "1.0.2",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Con marcas, los recorridos y la página que mira el visitante solo reconocen productos del catálogo de la marca de la conversación."
+          ]
+        },
         {
           "version": "1.0.1",
           "fecha": "2026-12-09",
@@ -392,7 +485,7 @@
       "id": "meta",
       "nombre": "WhatsApp, Instagram y Messenger",
       "descripcion": "El mismo asistente en los canales de Meta, con botones, listas y tarjetas.",
-      "version": "1.5.0",
+      "version": "1.6.1",
       "requiere": [
         "conversaciones"
       ],
@@ -401,6 +494,20 @@
         "Plantilla para retomar en Conversaciones"
       ],
       "cambios": [
+        {
+          "version": "1.6.1",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Marcas: lo que se baja y se guarda del cliente sigue igual; el pack que lee al transcribir un audio es el de la marca de su canal."
+          ]
+        },
+        {
+          "version": "1.6.0",
+          "fecha": "2026-12-13",
+          "notas": [
+            "Las fotos de los productos de la tienda conectada llegan por WhatsApp, Instagram y Messenger como imágenes, no como enlaces."
+          ]
+        },
         {
           "version": "1.5.0",
           "fecha": "2026-12-12",
@@ -538,7 +645,7 @@
       "id": "notas_voz",
       "nombre": "Notas de voz",
       "descripcion": "Pasa a texto las notas de voz que llegan por los canales de Meta.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "requiere": [
         "meta"
       ],
@@ -546,6 +653,13 @@
         "Notas de voz, en Integraciones"
       ],
       "cambios": [
+        {
+          "version": "1.1.1",
+          "fecha": "2026-12-14",
+          "notas": [
+            "El idioma de las notas de voz sale del pack de la marca de la conversación."
+          ]
+        },
         {
           "version": "1.1.0",
           "fecha": "2026-11-21",
@@ -567,13 +681,35 @@
       "id": "catalogo",
       "nombre": "Catálogo",
       "descripcion": "Productos desde un CSV o la base de la tienda, con búsqueda y precio verificado en vivo.",
-      "version": "1.1.1",
+      "version": "1.3.0",
       "requiere": [],
       "secciones": [
         "Catálogo",
         "Enviar un producto, en Conversaciones"
       ],
       "cambios": [
+        {
+          "version": "1.3.0",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Fuente API: verificación en vivo por lote. Con una dirección con `{ids}` (y, si hace falta, un máximo de ids por petición, 50 por defecto), cada verificación hace una sola petición por lote en vez de una por producto; un id que no vuelve ya no está. La de un producto con `{id}` sigue igual.",
+            "Fuente API: límite de peticiones por minuto (opcional) compartido por la sincronización y las verificaciones. Ante un 429 se espera lo que pida `Retry-After` (pocos segundos si hay un visitante esperando; hasta 60 s en la sincronización de fondo, que repite la página) y un 500 se reintenta una vez.",
+            "Fuente API: «Dónde dice la respuesta si salió bien» (por ejemplo `header.responseCode`): una respuesta HTTP 200 con un error dentro, un cuerpo nulo o una lista vacía no retiran productos. Si la API sigue trayendo páginas al llegar al máximo de páginas, no se sincroniza (retiraría lo que falta).",
+            "Mapeo: el campo `activo` (también «publicado» o «visible»): con 0, falso, no o vacío, el producto sale agotado. Una lista se lee por posición (`imagenes.0`); si está vacía, no hay imagen. También se puede mapear el código (SKU).",
+            "«Probar» pide por lote los primeros ids que leyó y dice cuántos volvieron."
+          ]
+        },
+        {
+          "version": "1.2.0",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Un catálogo por marca: cada marca (empresa) tiene sus productos, su fuente y su sincronización, y una conversación solo busca, muestra y verifica los productos de la marca del número por el que escribió el cliente. El catálogo sin marca es el de siempre.",
+            "Importar un CSV o sincronizar la fuente de una marca solo retira productos de esa marca.",
+            "Fuente nueva: una API REST (GET con autenticación Bearer, clave en cabecera o Basic, paginación, ruta de los productos y mapeo de campos), con verificación en vivo opcional por producto. «Probar» trae una muestra sin guardar.",
+            "Cada fuente se sincroniza cada 15 minutos, cada hora, cada 6 horas o una vez al día, y se ve cómo fue la última vez.",
+            "En la página Catálogo se elige la marca (solo si el negocio tiene marcas)."
+          ]
+        },
         {
           "version": "1.1.1",
           "fecha": "2026-12-12",
@@ -612,12 +748,21 @@
       "id": "conocimiento",
       "nombre": "Conocimiento",
       "descripcion": "Políticas y preguntas frecuentes que el asistente consulta antes de dar una condición.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "requiere": [],
       "secciones": [
         "Conocimiento"
       ],
       "cambios": [
+        {
+          "version": "1.2.0",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Una marca sin cuentas propias no da ninguna cuenta para pagar: las comunes son solo de las conversaciones sin marca.",
+            "Marcas: cada política, pregunta frecuente y cuenta para pagar puede ser de una marca o común a todas. Una conversación ve las políticas de su marca y las comunes; las cuentas son solo las de su marca (nunca las de otra).",
+            "Las páginas Conocimiento y Cuentas para pagar tienen selector de marca (si el negocio tiene marcas)."
+          ]
+        },
         {
           "version": "1.1.0",
           "fecha": "2026-11-23",
@@ -646,12 +791,26 @@
       "id": "tablas",
       "nombre": "Tablas",
       "descripcion": "Tablas de datos (tarifas, precios, recargos…) que el asistente consulta para responder con cifras exactas.",
-      "version": "0.2.0",
+      "version": "0.2.2",
       "requiere": [],
       "secciones": [
         "Tablas"
       ],
       "cambios": [
+        {
+          "version": "0.2.2",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Fuente API: «ruta de estado» opcional: si la respuesta trae dentro un código que no es 2xx (aunque el HTTP sea 200), se toma como error. Un 429 espera lo que pide `Retry-After` y un 500 se reintenta (lo usa el catálogo); las tablas siguen igual si no se pone."
+          ]
+        },
+        {
+          "version": "0.2.1",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Una API que responde 404 se distingue de otros fallos (lo usa la verificación en vivo del catálogo); en las tablas el error sigue siendo el mismo."
+          ]
+        },
         {
           "version": "0.2.0",
           "fecha": "2026-12-12",
@@ -674,10 +833,94 @@
       ]
     },
     {
+      "id": "comercio",
+      "nombre": "Tienda conectada",
+      "descripcion": "Conecta el inventario, los catálogos y los pedidos de otra plataforma: el asistente consulta productos y stock en vivo.",
+      "version": "0.4.1",
+      "requiere": [],
+      "secciones": [
+        "Tienda conectada, en Ajustes"
+      ],
+      "cambios": [
+        {
+          "version": "0.4.1",
+          "fecha": "2026-12-14",
+          "notas": [
+            "El contrato de la tienda conectada admite que una herramienta diga que queda por confirmar"
+          ]
+        },
+        {
+          "version": "0.4.0",
+          "fecha": "2026-12-14",
+          "notas": [
+            "La tienda puede avisar de cada pedido nuevo con un webhook firmado (`/api/v1/comercio/webhook/{negocio}`): en Tienda conectada se ve la dirección y se pega el secreto «whsec_…» que da la tienda.",
+            "Cada pedido avisado queda registrado una sola vez, aunque la tienda repita el aviso. Si salió de una conversación del asistente, deja una nota interna en ella y una tarea al equipo para confirmarlo; al cliente no se le escribe solo.",
+            "Si el aviso no llega, un respaldo cada 10 minutos busca en la tienda los pedidos nuevos (solo los posteriores a guardar el secreto).",
+            "La página lista los pedidos recibidos, con enlace a su conversación."
+          ]
+        },
+        {
+          "version": "0.3.0",
+          "fecha": "2026-12-13",
+          "notas": [
+            "El asistente puede registrar al cliente de la conversación en la tienda, armarle un catálogo (selección, inventario completo u ofertas, sin descuentos ni precios fijos), mandarle su enlace personal y registrar su pedido, que queda por confirmar en la tienda.",
+            "Solo toca lo que creó en esa conversación: el WhatsApp del cliente lo pone el servidor, solo comparte catálogos que armó él, y ve únicamente los pedidos de ese cliente. Hasta 2 catálogos, 3 enlaces (vencen a los 7 días por defecto) y 3 pedidos por conversación.",
+            "No confirma, cobra, cancela ni cambia stock o precios: eso lo hace una persona del equipo."
+          ]
+        },
+        {
+          "version": "0.2.0",
+          "fecha": "2026-12-13",
+          "notas": [
+            "El asistente muestra los productos de la tienda como tarjetas, con su foto principal, su precio y si hay existencias, tal como las devuelve la tienda.",
+            "Cuando piden ver fotos de un producto, las manda como imágenes (hasta 5), no como enlaces."
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "fecha": "2026-12-13",
+          "notas": [
+            "Conecta una tienda por su API de herramientas (dirección base y llave, cifrada): el asistente consulta sus productos, tallas, colores, precios, stock y catálogos en vivo, sin copiar el catálogo.",
+            "«Probar conexión» dice quién es la llave y qué herramientas ofrece la tienda; solo se le dan al asistente las que existen.",
+            "Por ahora solo lectura: buscar productos, ver un producto, consultar un código, opciones de filtro, y listar y ver catálogos."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conectados",
+      "nombre": "Sistemas conectados",
+      "descripcion": "Consultas en vivo a otro sistema del negocio (rastrear un envío, ver un trámite): el asistente las usa con el dato que da la persona.",
+      "version": "0.2.0",
+      "requiere": [],
+      "secciones": [
+        "Sistemas conectados, en Ajustes"
+      ],
+      "cambios": [
+        {
+          "version": "0.2.0",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Sistemas con contrato de herramientas: se conecta la dirección y la llave de otro sistema del negocio,",
+            "Encargos: al pasar a una persona o cerrar una conversación con datos, se registra en ese sistema"
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Primera versión: en Ajustes → Sistemas conectados se conecta la API de otro sistema del negocio (dirección, autenticación por bearer, cabecera o basic; la credencial va cifrada) y se definen sus consultas en vivo: ruta con parámetros, patrón de cada valor, campos de la respuesta y cuáles ve el asistente.",
+            "Cada consulta activa es una herramienta del asistente. Los valores se comprueban antes de salir; la respuesta se guarda 60 s y hay un tope por conversación. Si el sistema no responde, el asistente lo dice y ofrece pasar con una persona.",
+            "«Probar» corre la consulta con un valor de ejemplo y muestra la respuesta mapeada y sus rutas, para elegir los campos."
+          ]
+        }
+      ]
+    },
+    {
       "id": "cotizaciones",
       "nombre": "Cotizaciones",
       "descripcion": "El asistente arma cotizaciones con número, impuestos y total a partir de tus tablas, solas o con aprobación.",
-      "version": "0.4.1",
+      "version": "0.5.1",
       "requiere": [
         "tablas"
       ],
@@ -686,6 +929,31 @@
         "Ajustes de cotizaciones"
       ],
       "cambios": [
+        {
+          "version": "0.5.1",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Las cotizaciones hechas dentro de una conversación leen el pack de su marca."
+          ]
+        },
+        {
+          "version": "0.5.0",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Cantidad calculada: un tipo declara las medidas que pide (peso, largo, valor declarado…, con su unidad) y una receta de pasos (multiplicar y dividir, el mayor de, redondear, al menos) que saca la cantidad, como el peso cobrable de un envío. PROTEO manda las medidas con la unidad que dio el cliente (lb o kg, in o cm) y el servidor convierte y hace la cuenta.",
+            "Cargos por porcentaje sobre una medida de monto, opcionales o no (un seguro del 2 % del valor declarado, solo si el cliente lo pide).",
+            "Estimados: si el tipo lo permite, PROTEO da el precio en el chat con su desglose (peso real, volumétrico, cobrable, flete, seguro y total) sin numerarlo ni hacer el PDF, y arma la cotización formal solo si se la piden. Tienen su propio tope por conversación.",
+            "Aviso por tipo («tarifas de prueba») que acompaña cada precio en el chat y en el PDF.",
+            "En el editor del tipo, un paso nuevo «Medidas»; el probador, armar a mano y el detalle muestran las medidas y el desglose."
+          ]
+        },
+        {
+          "version": "0.4.2",
+          "fecha": "2026-12-14",
+          "notas": [
+            "En una instalación de demostración, el enlace público de la cotización muestra el aviso de que es una demo con datos de prueba."
+          ]
+        },
         {
           "version": "0.4.1",
           "fecha": "2026-12-12",
@@ -737,7 +1005,7 @@
       "id": "embudo",
       "nombre": "Embudo y tableros",
       "descripcion": "Etapas de venta, varios tableros, cierres y cifras.",
-      "version": "1.5.0",
+      "version": "1.5.1",
       "requiere": [
         "conversaciones"
       ],
@@ -747,6 +1015,13 @@
         "Leads calientes, en Tableros"
       ],
       "cambios": [
+        {
+          "version": "1.5.1",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Los leads calientes se evalúan con el pack de la marca de la conversación."
+          ]
+        },
         {
           "version": "1.5.0",
           "fecha": "2026-12-11",
@@ -1017,7 +1292,7 @@
       "id": "flujos",
       "nombre": "Flujos",
       "descripcion": "Árboles de opciones y preguntas sin IA, armados en un lienzo, que atienden solos o cuando PROTEO los abre.",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "requiere": [
         "conversaciones"
       ],
@@ -1025,6 +1300,13 @@
         "Flujos"
       ],
       "cambios": [
+        {
+          "version": "0.5.4",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Los flujos de una conversación usan el pack de su marca; al validar se miran los datos de todos los packs activos."
+          ]
+        },
         {
           "version": "0.5.3",
           "fecha": "2026-12-10",
@@ -1094,13 +1376,20 @@
       "id": "agenda",
       "nombre": "Agenda",
       "descripcion": "Citas y llamadas con los clientes: horario de atención, días especiales, tipos de cita y Google Calendar u Outlook con Meet o Teams.",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "requiere": [],
       "secciones": [
         "Agenda",
         "Agenda, en Ajustes"
       ],
       "cambios": [
+        {
+          "version": "0.3.4",
+          "fecha": "2026-12-14",
+          "notas": [
+            "En una instalación de demostración no se puede conectar un calendario de Google u Outlook (salvo el técnico): las cuentas de la demo las comparten todos los visitantes."
+          ]
+        },
         {
           "version": "0.3.3",
           "fecha": "2026-11-30",
