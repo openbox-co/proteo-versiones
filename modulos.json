@@ -5,7 +5,7 @@
       "id": "conversaciones",
       "nombre": "Conversaciones",
       "descripcion": "Bandeja para atender a las personas: notas internas, respuestas rápidas y avisos en vivo.",
-      "version": "1.15.1",
+      "version": "1.16.1",
       "requiere": [],
       "secciones": [
         "Conversaciones",
@@ -13,6 +13,20 @@
         "Etiquetas"
       ],
       "cambios": [
+        {
+          "version": "1.16.1",
+          "fecha": "2026-12-15",
+          "notas": [
+            "El aviso «está escribiendo…» que recibe el visitante del chat de la web no lleva el nombre de la persona si el negocio activó «Ocultar el nombre de quien del equipo contesta» (Chat web)."
+          ]
+        },
+        {
+          "version": "1.16.0",
+          "fecha": "2026-12-15",
+          "notas": [
+            "En la cabecera del chat hay una llama para marcar la conversación como lead caliente (solo si su tablero tiene la columna «Lead caliente»); y mientras es un lead caliente, su avatar es una llama, en la lista, el tablero y el hilo. Para no repetirlo, un lead caliente ya no lleva la píldora «Caliente · vendedor» en la lista, el tablero ni la cabecera: esta queda en una línea («Web · La atiende X») con «Mover a…» y las demás acciones."
+          ]
+        },
         {
           "version": "1.15.1",
           "fecha": "2026-12-15",
@@ -234,7 +248,7 @@
       "id": "chat_web",
       "nombre": "Chat web",
       "descripcion": "El asistente en la web del negocio: widget, API de chat y probador.",
-      "version": "1.16.1",
+      "version": "1.17.0",
       "requiere": [
         "conversaciones"
       ],
@@ -242,6 +256,20 @@
         "Chat (widget y probador)"
       ],
       "cambios": [
+        {
+          "version": "1.17.0",
+          "fecha": "2026-12-15",
+          "notas": [
+            "Ajuste «Ocultar el nombre de quien del equipo contesta» (página Chat): en el chat de la web el visitante ve «Equipo» en vez del nombre de la persona, en la firma y en «está escribiendo…». Apagado por defecto: sigue mostrándose."
+          ]
+        },
+        {
+          "version": "1.16.2",
+          "fecha": "2026-12-15",
+          "notas": [
+            "El resultado de una herramienta puede llevar imágenes para el modelo (no se guardan en la conversación)."
+          ]
+        },
         {
           "version": "1.16.1",
           "fecha": "2026-12-14",
@@ -778,12 +806,19 @@
       "id": "conocimiento",
       "nombre": "Conocimiento",
       "descripcion": "Políticas y preguntas frecuentes que el asistente consulta antes de dar una condición.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "requiere": [],
       "secciones": [
         "Conocimiento"
       ],
       "cambios": [
+        {
+          "version": "1.2.1",
+          "fecha": "2026-12-15",
+          "notas": [
+            "Sin cambios de comportamiento: el estado por marca (`empresas.estado`, Embudo 1.7.0) comparte archivos con las cuentas para pagar."
+          ]
+        },
         {
           "version": "1.2.0",
           "fecha": "2026-12-14",
@@ -866,12 +901,20 @@
       "id": "comercio",
       "nombre": "Tienda conectada",
       "descripcion": "Conecta el inventario, los catálogos y los pedidos de otra plataforma: el asistente consulta productos y stock en vivo.",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "requiere": [],
       "secciones": [
         "Tienda conectada, en Ajustes"
       ],
       "cambios": [
+        {
+          "version": "0.6.0",
+          "fecha": "2026-12-15",
+          "notas": [
+            "Capturas de anuncios: el asistente puede ver las fotos de los productos que devolvió la tienda (`comparar_con_fotos`, hasta 4 de una vez y 3 veces por respuesta) y compararlas con la captura o la foto que mandó el cliente. Si una foto no se puede bajar, sigue sin ella; las fotos no se guardan.",
+            "Nueva regla para toda tienda conectada: ante una foto o captura de una prenda, busca por marca y tipo (sin exigir el color si no sale), compara, muestra la que coincide y solo si no la encuentra pasa con una persona."
+          ]
+        },
         {
           "version": "0.5.0",
           "fecha": "2026-12-14",
@@ -1043,7 +1086,7 @@
       "id": "embudo",
       "nombre": "Embudo y tableros",
       "descripcion": "Etapas de venta, varios tableros, cierres y cifras.",
-      "version": "1.5.2",
+      "version": "1.7.0",
       "requiere": [
         "conversaciones"
       ],
@@ -1053,6 +1096,22 @@
         "Leads calientes, en Tableros"
       ],
       "cambios": [
+        {
+          "version": "1.7.0",
+          "fecha": "2026-12-15",
+          "notas": [
+            "Nueva operación de lectura `empresas.estado` y, en Ajustes → Tableros, la lista «Antes de abrir un número»: por cada marca, qué le falta (tablero con etapas, número conectado, catálogo, pack, conocimiento, cuentas para pagar y chat web) con el enlace a la página donde se arregla. Una marca sin cuentas propias se marca como bloqueo. No cambia datos ni el comportamiento del asistente."
+          ]
+        },
+        {
+          "version": "1.6.0",
+          "fecha": "2026-12-15",
+          "notas": [
+            "Nueva operación `calientes.marcar` (la llama del chat): una persona del equipo pasa una conversación a la columna «Lead caliente», con vendedor y aviso, aunque el criterio automático esté apagado. Solo existe si el tablero tiene esa columna; desde una etapa intermedia también pasa (menos «Pago por confirmar»), y si ya la atiende una persona, el lead es suyo. Una descartada no se vuelve a marcar.",
+            "Un lead caliente marcado a mano no muestra «0 puntos».",
+            "Los leads calientes van a la columna «Lead caliente» aunque PROTEO siga contestando (antes quien ve todo los veía en la columna de PROTEO)."
+          ]
+        },
         {
           "version": "1.5.2",
           "fecha": "2026-12-15",
@@ -1296,12 +1355,19 @@
       "id": "webhook_salida",
       "nombre": "Webhook de salida",
       "descripcion": "Manda cada lead calificado, firmado, al sistema del negocio.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "requiere": [],
       "secciones": [
         "Webhook de salida, en Integraciones"
       ],
       "cambios": [
+        {
+          "version": "1.2.1",
+          "fecha": "2026-12-15",
+          "notas": [
+            "El emisor protegido sabe bajar fotos (sin red interna ni redirecciones, hasta 3 MB, tipo deducido del contenido); lo usa el asistente para comparar productos. El webhook no cambia."
+          ]
+        },
         {
           "version": "1.2.0",
           "fecha": "2026-12-12",
