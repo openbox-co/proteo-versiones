@@ -5,7 +5,7 @@
       "id": "conversaciones",
       "nombre": "Conversaciones",
       "descripcion": "Bandeja para atender a las personas: notas internas, respuestas rápidas y avisos en vivo.",
-      "version": "1.16.1",
+      "version": "1.18.0",
       "requiere": [],
       "secciones": [
         "Conversaciones",
@@ -13,6 +13,20 @@
         "Etiquetas"
       ],
       "cambios": [
+        {
+          "version": "1.18.0",
+          "fecha": "2026-12-15",
+          "notas": [
+            "Se pueden elegir (o pegar) varias fotos, videos o documentos a la vez, hasta 10: se ven en una lista, cada uno se puede quitar y salen uno detrás de otro, con el texto en el primero. Si uno falla, los que ya salieron no se repiten y el que falló se queda con los que faltan."
+          ]
+        },
+        {
+          "version": "1.17.0",
+          "fecha": "2026-12-15",
+          "notas": [
+            "Si la persona escribió desde un anuncio de Meta, el chat muestra el anuncio como primer elemento, antes de lo que escribió: su imagen (o la miniatura del video), el título, el texto, la campaña y un enlace «Ver anuncio». Sin cuenta publicitaria conectada se ve lo que Meta manda en el primer mensaje."
+          ]
+        },
         {
           "version": "1.16.1",
           "fecha": "2026-12-15",
@@ -536,7 +550,7 @@
       "id": "meta",
       "nombre": "WhatsApp, Instagram y Messenger",
       "descripcion": "El mismo asistente en los canales de Meta, con botones, listas y tarjetas.",
-      "version": "1.7.0",
+      "version": "1.8.0",
       "requiere": [
         "conversaciones"
       ],
@@ -545,6 +559,13 @@
         "Plantilla para retomar en Conversaciones"
       ],
       "cambios": [
+        {
+          "version": "1.8.0",
+          "fecha": "2026-12-15",
+          "notas": [
+            "El anuncio del que llega un cliente (imagen o miniatura del video, título, texto y enlace) se lee del primer mensaje de WhatsApp, Instagram o Messenger y se guarda con su atribución. La imagen se copia una vez a las fotos del chat, porque la dirección de Meta caduca; se conserva 30 días como las demás fotos."
+          ]
+        },
         {
           "version": "1.7.0",
           "fecha": "2026-12-14",
