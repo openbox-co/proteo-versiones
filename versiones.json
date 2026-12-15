@@ -2,6 +2,157 @@
   "canal": "estable",
   "versiones": [
     {
+      "version": "v1.40.0",
+      "fecha": "2026-12-15T14:30:10Z",
+      "imagen": "ghcr.io/openbox-co/proteo@sha256:ea65c2b6fa95cd93d88baa11038a867ff42e2dacd98ecaa9f57ed49439c03f9f",
+      "vuelta_atras": true,
+      "seguridad": false,
+      "notas": "El panel en el teléfono, al estilo WhatsApp: el chat va a pantalla completa con las acciones en «⋮», el compositor es de una fila (con «+» y micrófono) y la lista es más compacta. El panel se puede instalar como app desde el navegador (abre sin la barra del navegador) y la marca puede subir su ícono para la pestaña y la app (Ajustes → Marca → Ícono). Incluye v1.39.",
+      "modulos": {
+        "agenda": {
+          "version": "0.3.4",
+          "notas": [
+            "En una instalación de demostración no se puede conectar un calendario de Google u Outlook (salvo el técnico): las cuentas de la demo las comparten todos los visitantes."
+          ]
+        },
+        "arm": {
+          "version": "0.6.0",
+          "notas": [
+            "IA conectada (MCP): cada persona conecta ChatGPT, Claude u otro cliente con sus permisos y su",
+            "Por esta puerta la ficha sale siempre enmascarada (cédula y dirección), los montos de un envío",
+            "Página «IA conectada» del registro: la dirección `/mcp`, los pasos para ChatGPT y Claude, las",
+            "Demo: solo la cuenta con contraseña del presentador conecta su IA; las de un clic no.",
+            "Lo que PROTEO propone y solo puede hacer quien supervisa (asignar a otra persona, trabajar una"
+          ]
+        },
+        "campanas": {
+          "version": "1.3.0",
+          "notas": [
+            "El filtro «Campaña o anuncio» junta los anuncios sin nombre de Meta que tienen el mismo titular («The Holiday Edit 2026 · 39 anuncios»), y todos los de catálogo en «Anuncio de catálogo».",
+            "Los anuncios de catálogo ya no salen con la plantilla de Meta (`{{product.name}}`) como nombre."
+          ]
+        },
+        "catalogo": {
+          "version": "1.3.0",
+          "notas": [
+            "Fuente API: verificación en vivo por lote. Con una dirección con `{ids}` (y, si hace falta, un máximo de ids por petición, 50 por defecto), cada verificación hace una sola petición por lote en vez de una por producto; un id que no vuelve ya no está. La de un producto con `{id}` sigue igual.",
+            "Fuente API: límite de peticiones por minuto (opcional) compartido por la sincronización y las verificaciones. Ante un 429 se espera lo que pida `Retry-After` (pocos segundos si hay un visitante esperando; hasta 60 s en la sincronización de fondo, que repite la página) y un 500 se reintenta una vez.",
+            "Fuente API: «Dónde dice la respuesta si salió bien» (por ejemplo `header.responseCode`): una respuesta HTTP 200 con un error dentro, un cuerpo nulo o una lista vacía no retiran productos. Si la API sigue trayendo páginas al llegar al máximo de páginas, no se sincroniza (retiraría lo que falta).",
+            "Mapeo: el campo `activo` (también «publicado» o «visible»): con 0, falso, no o vacío, el producto sale agotado. Una lista se lee por posición (`imagenes.0`); si está vacía, no hay imagen. También se puede mapear el código (SKU).",
+            "«Probar» pide por lote los primeros ids que leyó y dice cuántos volvieron."
+          ]
+        },
+        "chat_web": {
+          "version": "1.16.1",
+          "notas": [
+            "Si se le devuelve la conversación, PROTEO sabe que una persona le mandó una nota de voz al cliente."
+          ]
+        },
+        "clientes": {
+          "version": "0.1.2",
+          "notas": [
+            "Desde la ficha del cliente se pueden borrar para siempre los datos de una persona que lo pide."
+          ]
+        },
+        "comercio": {
+          "version": "0.5.0",
+          "notas": [
+            "El asistente manda el catálogo en un paso, como el envío rápido de la tienda: con el cliente de la conversación, `tienda_crear_enlace` comparte el último catálogo que armó o, si no armó ninguno, uno completo sin descuentos que crea solo. Antes tenía que armar el catálogo antes de cada enlace.",
+            "El cliente que se enlaza sigue siendo el de la conversación: lo que mande el modelo en `nombre_cliente` o `whatsapp` no sale a la tienda. Tampoco se le repite la nota de la tienda sobre el dispositivo (la tienda ya no ata el enlace al primer dispositivo)."
+          ]
+        },
+        "conectados": {
+          "version": "0.2.0",
+          "notas": [
+            "Sistemas con contrato de herramientas: se conecta la dirección y la llave de otro sistema del negocio,",
+            "Encargos: al pasar a una persona o cerrar una conversación con datos, se registra en ese sistema"
+          ]
+        },
+        "conocimiento": {
+          "version": "1.2.0",
+          "notas": [
+            "Una marca sin cuentas propias no da ninguna cuenta para pagar: las comunes son solo de las conversaciones sin marca.",
+            "Marcas: cada política, pregunta frecuente y cuenta para pagar puede ser de una marca o común a todas. Una conversación ve las políticas de su marca y las comunes; las cuentas son solo las de su marca (nunca las de otra).",
+            "Las páginas Conocimiento y Cuentas para pagar tienen selector de marca (si el negocio tiene marcas)."
+          ]
+        },
+        "conversaciones": {
+          "version": "1.15.1",
+          "notas": [
+            "En el teléfono, la conversación va a pantalla completa como en WhatsApp: sin la barra de arriba ni la de navegación, con una cabecera de una fila (volver, cara, nombre y una línea con el canal y quién la atiende) y las acciones en el menú «⋮».",
+            "La lista del teléfono es más compacta: buscador con un botón de filtros, los contadores en una fila que se desliza y Lista o Embudo solo con su ícono.",
+            "El compositor del teléfono es una sola fila como en WhatsApp: «+» (archivo, producto, cuentas y nota interna), el campo y el micrófono, que se vuelve «Enviar» al escribir. Enter hace otra línea y el campo ya no acerca la página en iPhone."
+          ]
+        },
+        "cotizaciones": {
+          "version": "0.5.1",
+          "notas": [
+            "Las cotizaciones hechas dentro de una conversación leen el pack de su marca."
+          ]
+        },
+        "embudo": {
+          "version": "1.5.2",
+          "notas": [
+            "En el teléfono, la lista de tableros deja libre el espacio de la raya de inicio del iPhone."
+          ]
+        },
+        "flujos": {
+          "version": "0.5.4",
+          "notas": [
+            "Los flujos de una conversación usan el pack de su marca; al validar se miran los datos de todos los packs activos."
+          ]
+        },
+        "formularios": {
+          "version": "1.0.1",
+          "notas": [
+            "Las fechas de los formularios y sus envíos salen en la zona horaria del negocio y en 12 horas."
+          ]
+        },
+        "meta": {
+          "version": "1.7.0",
+          "notas": [
+            "Las notas de voz del equipo le llegan al cliente de WhatsApp como nota de voz (OGG con Opus); la grabación de Chrome se reempaqueta sin recodificar. Desde Safari salen como audio."
+          ]
+        },
+        "modo_guia": {
+          "version": "1.0.2",
+          "notas": [
+            "Con marcas, los recorridos y la página que mira el visitante solo reconocen productos del catálogo de la marca de la conversación."
+          ]
+        },
+        "notas_voz": {
+          "version": "1.1.1",
+          "notas": [
+            "El idioma de las notas de voz sale del pack de la marca de la conversación."
+          ]
+        },
+        "reportes": {
+          "version": "0.2.2",
+          "notas": [
+            "En el móvil, los filtros de Reportes y Clientes llenan el ancho (dos por fila si caben)."
+          ]
+        },
+        "tablas": {
+          "version": "0.2.2",
+          "notas": [
+            "Fuente API: «ruta de estado» opcional: si la respuesta trae dentro un código que no es 2xx (aunque el HTTP sea 200), se toma como error. Un 429 espera lo que pide `Retry-After` y un 500 se reintenta (lo usa el catálogo); las tablas siguen igual si no se pone."
+          ]
+        },
+        "tareas": {
+          "version": "1.4.2",
+          "notas": [
+            "Vencimientos, «hoy», los atajos, la rejilla de horas y el calendario usan la zona horaria del negocio, no la del computador de quien mira."
+          ]
+        },
+        "webhook_salida": {
+          "version": "1.2.0",
+          "notas": [
+            "Eventos nuevos `cotizacion.aceptada`, `cotizacion.rechazada` y `cotizacion.vencida` (módulo Cotizaciones)."
+          ]
+        }
+      }
+    },
+    {
       "version": "v1.38.0",
       "fecha": "2026-12-15T01:26:01Z",
       "imagen": "ghcr.io/openbox-co/proteo@sha256:d37b1d318c8f95cea74808df5259c5e9b26d20cd6b23fa39a04a99370e03a408",

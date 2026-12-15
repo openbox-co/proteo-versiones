@@ -5,7 +5,7 @@
       "id": "conversaciones",
       "nombre": "Conversaciones",
       "descripcion": "Bandeja para atender a las personas: notas internas, respuestas rápidas y avisos en vivo.",
-      "version": "1.15.0",
+      "version": "1.15.1",
       "requiere": [],
       "secciones": [
         "Conversaciones",
@@ -13,6 +13,15 @@
         "Etiquetas"
       ],
       "cambios": [
+        {
+          "version": "1.15.1",
+          "fecha": "2026-12-15",
+          "notas": [
+            "En el teléfono, la conversación va a pantalla completa como en WhatsApp: sin la barra de arriba ni la de navegación, con una cabecera de una fila (volver, cara, nombre y una línea con el canal y quién la atiende) y las acciones en el menú «⋮».",
+            "La lista del teléfono es más compacta: buscador con un botón de filtros, los contadores en una fila que se desliza y Lista o Embudo solo con su ícono.",
+            "El compositor del teléfono es una sola fila como en WhatsApp: «+» (archivo, producto, cuentas y nota interna), el campo y el micrófono, que se vuelve «Enviar» al escribir. Enter hace otra línea y el campo ya no acerca la página en iPhone."
+          ]
+        },
         {
           "version": "1.15.0",
           "fecha": "2026-12-14",
@@ -1034,7 +1043,7 @@
       "id": "embudo",
       "nombre": "Embudo y tableros",
       "descripcion": "Etapas de venta, varios tableros, cierres y cifras.",
-      "version": "1.5.1",
+      "version": "1.5.2",
       "requiere": [
         "conversaciones"
       ],
@@ -1044,6 +1053,13 @@
         "Leads calientes, en Tableros"
       ],
       "cambios": [
+        {
+          "version": "1.5.2",
+          "fecha": "2026-12-15",
+          "notas": [
+            "En el teléfono, la lista de tableros deja libre el espacio de la raya de inicio del iPhone."
+          ]
+        },
         {
           "version": "1.5.1",
           "fecha": "2026-12-14",
@@ -1508,7 +1524,7 @@
       "id": "reportes",
       "nombre": "Reportes",
       "descripcion": "El reporte de cada día o de un rango de fechas: ventas, leads calientes, vendedores, tareas y llamadas, en PDF o CSV.",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "requiere": [
         "embudo"
       ],
@@ -1516,6 +1532,13 @@
         "Reportes"
       ],
       "cambios": [
+        {
+          "version": "0.2.2",
+          "fecha": "2026-12-15",
+          "notas": [
+            "En el móvil, los filtros de Reportes y Clientes llenan el ancho (dos por fila si caben)."
+          ]
+        },
         {
           "version": "0.2.1",
           "fecha": "2026-11-30",
