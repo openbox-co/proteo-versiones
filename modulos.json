@@ -5,7 +5,7 @@
       "id": "conversaciones",
       "nombre": "Conversaciones",
       "descripcion": "Bandeja para atender a las personas: notas internas, respuestas rápidas y avisos en vivo.",
-      "version": "1.14.0",
+      "version": "1.15.0",
       "requiere": [],
       "secciones": [
         "Conversaciones",
@@ -13,6 +13,13 @@
         "Etiquetas"
       ],
       "cambios": [
+        {
+          "version": "1.15.0",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Botón de micrófono en el compositor de las conversaciones de WhatsApp: grabar una nota de voz, escucharla y enviarla. En el hilo se escucha, y la lista dice «(nota de voz)»."
+          ]
+        },
         {
           "version": "1.14.0",
           "fecha": "2026-12-14",
@@ -218,7 +225,7 @@
       "id": "chat_web",
       "nombre": "Chat web",
       "descripcion": "El asistente en la web del negocio: widget, API de chat y probador.",
-      "version": "1.16.0",
+      "version": "1.16.1",
       "requiere": [
         "conversaciones"
       ],
@@ -226,6 +233,13 @@
         "Chat (widget y probador)"
       ],
       "cambios": [
+        {
+          "version": "1.16.1",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Si se le devuelve la conversación, PROTEO sabe que una persona le mandó una nota de voz al cliente."
+          ]
+        },
         {
           "version": "1.16.0",
           "fecha": "2026-12-14",
@@ -485,7 +499,7 @@
       "id": "meta",
       "nombre": "WhatsApp, Instagram y Messenger",
       "descripcion": "El mismo asistente en los canales de Meta, con botones, listas y tarjetas.",
-      "version": "1.6.1",
+      "version": "1.7.0",
       "requiere": [
         "conversaciones"
       ],
@@ -494,6 +508,13 @@
         "Plantilla para retomar en Conversaciones"
       ],
       "cambios": [
+        {
+          "version": "1.7.0",
+          "fecha": "2026-12-14",
+          "notas": [
+            "Las notas de voz del equipo le llegan al cliente de WhatsApp como nota de voz (OGG con Opus); la grabación de Chrome se reempaqueta sin recodificar. Desde Safari salen como audio."
+          ]
+        },
         {
           "version": "1.6.1",
           "fecha": "2026-12-14",
@@ -836,12 +857,20 @@
       "id": "comercio",
       "nombre": "Tienda conectada",
       "descripcion": "Conecta el inventario, los catálogos y los pedidos de otra plataforma: el asistente consulta productos y stock en vivo.",
-      "version": "0.4.1",
+      "version": "0.5.0",
       "requiere": [],
       "secciones": [
         "Tienda conectada, en Ajustes"
       ],
       "cambios": [
+        {
+          "version": "0.5.0",
+          "fecha": "2026-12-14",
+          "notas": [
+            "El asistente manda el catálogo en un paso, como el envío rápido de la tienda: con el cliente de la conversación, `tienda_crear_enlace` comparte el último catálogo que armó o, si no armó ninguno, uno completo sin descuentos que crea solo. Antes tenía que armar el catálogo antes de cada enlace.",
+            "El cliente que se enlaza sigue siendo el de la conversación: lo que mande el modelo en `nombre_cliente` o `whatsapp` no sale a la tienda. Tampoco se le repite la nota de la tienda sobre el dispositivo (la tienda ya no ata el enlace al primer dispositivo)."
+          ]
+        },
         {
           "version": "0.4.1",
           "fecha": "2026-12-14",
