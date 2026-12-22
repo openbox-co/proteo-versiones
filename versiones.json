@@ -2,6 +2,153 @@
   "canal": "estable",
   "versiones": [
     {
+      "version": "v1.52.0",
+      "fecha": "2026-12-22T15:19:27Z",
+      "imagen": "ghcr.io/openbox-co/proteo@sha256:c2df202f420a9e2170ed5c0bb8a9910b82fca6b6a098a90372e6a4e775ffd757",
+      "vuelta_atras": true,
+      "seguridad": false,
+      "notas": "Respuestas rápidas propias y del equipo, con variables; «Lo que contó» se puede editar; Instagram con el token de un usuario del sistema; Campañas no calcula el retorno si las monedas difieren; catálogo en PDF. Incluye lo de v1.47 a v1.51.",
+      "modulos": {
+        "agenda": {
+          "version": "0.3.4",
+          "notas": [
+            "En una instalación de demostración no se puede conectar un calendario de Google u Outlook (salvo el técnico): las cuentas de la demo las comparten todos los visitantes."
+          ]
+        },
+        "arm": {
+          "version": "0.6.0",
+          "notas": [
+            "IA conectada (MCP): cada persona conecta ChatGPT, Claude u otro cliente con sus permisos y su",
+            "Por esta puerta la ficha sale siempre enmascarada (cédula y dirección), los montos de un envío",
+            "Página «IA conectada» del registro: la dirección `/mcp`, los pasos para ChatGPT y Claude, las",
+            "Demo: solo la cuenta con contraseña del presentador conecta su IA; las de un clic no.",
+            "Lo que PROTEO propone y solo puede hacer quien supervisa (asignar a otra persona, trabajar una"
+          ]
+        },
+        "campanas": {
+          "version": "1.4.1",
+          "notas": [
+            "El retorno ya no se calcula si el gasto de la cuenta publicitaria y las ventas están en monedas distintas (US$ frente a RD$ daba retornos de miles de veces). El informe muestra las ventas en su moneda y dice por qué no hay retorno."
+          ]
+        },
+        "catalogo": {
+          "version": "1.3.0",
+          "notas": [
+            "Fuente API: verificación en vivo por lote. Con una dirección con `{ids}` (y, si hace falta, un máximo de ids por petición, 50 por defecto), cada verificación hace una sola petición por lote en vez de una por producto; un id que no vuelve ya no está. La de un producto con `{id}` sigue igual.",
+            "Fuente API: límite de peticiones por minuto (opcional) compartido por la sincronización y las verificaciones. Ante un 429 se espera lo que pida `Retry-After` (pocos segundos si hay un visitante esperando; hasta 60 s en la sincronización de fondo, que repite la página) y un 500 se reintenta una vez.",
+            "Fuente API: «Dónde dice la respuesta si salió bien» (por ejemplo `header.responseCode`): una respuesta HTTP 200 con un error dentro, un cuerpo nulo o una lista vacía no retiran productos. Si la API sigue trayendo páginas al llegar al máximo de páginas, no se sincroniza (retiraría lo que falta).",
+            "Mapeo: el campo `activo` (también «publicado» o «visible»): con 0, falso, no o vacío, el producto sale agotado. Una lista se lee por posición (`imagenes.0`); si está vacía, no hay imagen. También se puede mapear el código (SKU).",
+            "«Probar» pide por lote los primeros ids que leyó y dice cuántos volvieron."
+          ]
+        },
+        "chat_web": {
+          "version": "1.18.0",
+          "notas": [
+            "Si el visitante escribe varios mensajes seguidos, el chat los junta (3 s sin escribir) y PROTEO los lee juntos y responde una vez. Mientras teclea el siguiente, espera.",
+            "Lo juntado sale enseguida si toca una opción, manda una foto, cierra el chat o cambia de pestaña."
+          ]
+        },
+        "clientes": {
+          "version": "0.1.2",
+          "notas": [
+            "Desde la ficha del cliente se pueden borrar para siempre los datos de una persona que lo pide."
+          ]
+        },
+        "comercio": {
+          "version": "0.8.0",
+          "notas": [
+            "Catálogo en PDF: se sube en Tienda conectada y, cuando alguien pide el catálogo, el asistente manda ese documento en vez del enlace de la tienda (también por WhatsApp). El enlace queda solo para registrar pedidos y no se le manda al cliente. Al quitar el PDF, vuelve el enlace."
+          ]
+        },
+        "conectados": {
+          "version": "0.2.0",
+          "notas": [
+            "Sistemas con contrato de herramientas: se conecta la dirección y la llave de otro sistema del negocio,",
+            "Encargos: al pasar a una persona o cerrar una conversación con datos, se registra en ese sistema"
+          ]
+        },
+        "conocimiento": {
+          "version": "1.2.1",
+          "notas": [
+            "Sin cambios de comportamiento: el estado por marca (`empresas.estado`, Embudo 1.7.0) comparte archivos con las cuentas para pagar."
+          ]
+        },
+        "conversaciones": {
+          "version": "1.23.0",
+          "notas": [
+            "«Lo que contó» se puede corregir y completar: en la ficha de la conversación, «Editar» abre los datos del pack (los mismos que anota PROTEO) con su tipo y opciones. Cualquiera que atienda puede; si ya es un lead, los cambios le llegan, PROTEO los ve en su siguiente respuesta y queda una nota interna con quién lo hizo. Los datos no se borran, solo se añaden o cambian."
+          ]
+        },
+        "cotizaciones": {
+          "version": "0.5.1",
+          "notas": [
+            "Las cotizaciones hechas dentro de una conversación leen el pack de su marca."
+          ]
+        },
+        "embudo": {
+          "version": "1.7.0",
+          "notas": [
+            "Nueva operación de lectura `empresas.estado` y, en Ajustes → Tableros, la lista «Antes de abrir un número»: por cada marca, qué le falta (tablero con etapas, número conectado, catálogo, pack, conocimiento, cuentas para pagar y chat web) con el enlace a la página donde se arregla. Una marca sin cuentas propias se marca como bloqueo. No cambia datos ni el comportamiento del asistente."
+          ]
+        },
+        "flujos": {
+          "version": "0.5.4",
+          "notas": [
+            "Los flujos de una conversación usan el pack de su marca; al validar se miran los datos de todos los packs activos."
+          ]
+        },
+        "formularios": {
+          "version": "1.0.1",
+          "notas": [
+            "Las fechas de los formularios y sus envíos salen en la zona horaria del negocio y en 12 horas."
+          ]
+        },
+        "meta": {
+          "version": "1.9.1",
+          "notas": [
+            "Instagram se conecta también con el token de un usuario del sistema (`EAA…`), el que entregan las apps de Meta nuevas con el inicio de sesión unificado (Meta ya no ofrece el inicio de sesión de Instagram en ellas). Todo va por `graph.facebook.com`: los mensajes salen por la Página de Facebook vinculada a la cuenta, que PROTEO busca entre las del token y recuerda. Antes, «Probar la conexión» respondía «Cannot parse access token». Los tokens `IGAA…` siguen yendo a `graph.instagram.com`.",
+            "«Probar la conexión» de Instagram avisa si el token no ve la Página vinculada a la cuenta."
+          ]
+        },
+        "modo_guia": {
+          "version": "1.0.2",
+          "notas": [
+            "Con marcas, los recorridos y la página que mira el visitante solo reconocen productos del catálogo de la marca de la conversación."
+          ]
+        },
+        "notas_voz": {
+          "version": "1.1.1",
+          "notas": [
+            "El idioma de las notas de voz sale del pack de la marca de la conversación."
+          ]
+        },
+        "reportes": {
+          "version": "0.2.2",
+          "notas": [
+            "En el móvil, los filtros de Reportes y Clientes llenan el ancho (dos por fila si caben)."
+          ]
+        },
+        "tablas": {
+          "version": "0.2.2",
+          "notas": [
+            "Fuente API: «ruta de estado» opcional: si la respuesta trae dentro un código que no es 2xx (aunque el HTTP sea 200), se toma como error. Un 429 espera lo que pide `Retry-After` y un 500 se reintenta (lo usa el catálogo); las tablas siguen igual si no se pone."
+          ]
+        },
+        "tareas": {
+          "version": "1.4.2",
+          "notas": [
+            "Vencimientos, «hoy», los atajos, la rejilla de horas y el calendario usan la zona horaria del negocio, no la del computador de quien mira."
+          ]
+        },
+        "webhook_salida": {
+          "version": "1.2.1",
+          "notas": [
+            "El emisor protegido sabe bajar fotos (sin red interna ni redirecciones, hasta 3 MB, tipo deducido del contenido); lo usa el asistente para comparar productos. El webhook no cambia."
+          ]
+        }
+      }
+    },
+    {
       "version": "v1.46.0",
       "fecha": "2026-12-15T22:47:23Z",
       "imagen": "ghcr.io/openbox-co/proteo@sha256:6cbc2d62176cfb5ef7e86762a008fbbbc872cfe7a3258ff3497422e593fff454",
