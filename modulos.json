@@ -5,7 +5,7 @@
       "id": "conversaciones",
       "nombre": "Conversaciones",
       "descripcion": "Bandeja para atender a las personas: notas internas, respuestas rápidas y avisos en vivo.",
-      "version": "1.18.0",
+      "version": "1.23.0",
       "requiere": [],
       "secciones": [
         "Conversaciones",
@@ -13,6 +13,61 @@
         "Etiquetas"
       ],
       "cambios": [
+        {
+          "version": "1.23.0",
+          "fecha": "2026-12-22",
+          "notas": [
+            "«Lo que contó» se puede corregir y completar: en la ficha de la conversación, «Editar» abre los datos del pack (los mismos que anota PROTEO) con su tipo y opciones. Cualquiera que atienda puede; si ya es un lead, los cambios le llegan, PROTEO los ve en su siguiente respuesta y queda una nota interna con quién lo hizo. Los datos no se borran, solo se añaden o cambian."
+          ]
+        },
+        {
+          "version": "1.22.0",
+          "fecha": "2026-12-22",
+          "notas": [
+            "Respuestas rápidas propias: cada persona que atiende crea, cambia y borra las suyas, que solo ella ve y usa con «/atajo». Las del equipo las siguen viendo todos, pero ahora las crean, cambian y borran quien supervisa o configura la bandeja. Una propia y una del equipo pueden llevar el mismo atajo y la lista marca cuáles son «mías».",
+            "Variables en el texto: `{name_user}` (tu nombre), `{marca}` (la marca de la conversación o, sin ella, el negocio), `{nombre_cliente}` y `{primer_nombre}`. Se completan al insertar la respuesta; si no se sabe un valor (un cliente sin nombre) la variable queda escrita para que la corrijas. El editor lista las variables y las inserta con un toque.",
+            "Requiere la migración 00118 (solo añade una columna a las respuestas). Al volver a un binario anterior, las propias se verían como del equipo."
+          ]
+        },
+        {
+          "version": "1.21.1",
+          "fecha": "2026-12-16",
+          "notas": [
+            "Al desplazarse por el hilo ya no parpadea: los mensajes que llegaron con el hilo abierto repetían su animación de entrada cada vez que volvían a la pantalla (la lista desmonta y vuelve a montar las filas al desplazarse), y ahora la hacen una sola vez. Además, la altura que se supone a una fila sin medir se acerca más a la real, así que el primer desplazamiento por una conversación larga salta mucho menos."
+          ]
+        },
+        {
+          "version": "1.21.0",
+          "fecha": "2026-12-16",
+          "notas": [
+            "Con la tienda conectada, el botón de catálogo del chat busca en la tienda (antes solo miraba el catálogo propio y, si el negocio no lo había cargado, no mostraba nada) y la tarjeta que se manda sale de la tienda con su precio y su stock de ese momento. Si la tienda no responde, el selector lo dice en vez de «Nada en el catálogo».",
+            "Al cerrar una venta, «Agregar lo que compró» también ofrece los productos de la tienda; se sigue pudiendo escribir una prenda a mano."
+          ]
+        },
+        {
+          "version": "1.20.1",
+          "fecha": "2026-12-15",
+          "notas": [
+            "Una reacción del cliente se lee en el hilo como «Reaccionó con ❤️ a un mensaje» (Meta)."
+          ]
+        },
+        {
+          "version": "1.20.0",
+          "fecha": "2026-12-15",
+          "notas": [
+            "La barra de responder, en escritorio, es una sola tarjeta: el campo de texto arriba y, debajo, los botones (adjuntar, nota de voz, producto, cuentas y nota interna), la ayuda de teclas y «Enviar». La «Nota interna» ya no flota sobre el campo.",
+            "Nueva página Ajustes → Compositor: se eligen los botones que salen en esa barra, con una vista previa de cómo queda. El campo de texto y «Enviar» siempre están. Ocultar un botón no cambia los permisos de nadie, solo deja de ofrecerlo (en el teléfono también)."
+          ]
+        },
+        {
+          "version": "1.19.0",
+          "fecha": "2026-12-15",
+          "notas": [
+            "La lista de la columna es más compacta: los filtros (estado, canal y campaña o anuncio) pasan a un botón «Filtros» al lado del buscador, con la cifra de los activos, también en el computador. Caben el doble de conversaciones sin desplazarse.",
+            "Lista y Embudo van solo con su ícono, y no pelean con el título.",
+            "Cada fila dice solo «Ana» (quien la atiende) en vez de «La atiende Ana», y el chip del anuncio muestra solo el nombre del anuncio; la campaña completa sale al pasar el cursor."
+          ]
+        },
         {
           "version": "1.18.0",
           "fecha": "2026-12-15",
@@ -262,7 +317,7 @@
       "id": "chat_web",
       "nombre": "Chat web",
       "descripcion": "El asistente en la web del negocio: widget, API de chat y probador.",
-      "version": "1.17.0",
+      "version": "1.18.0",
       "requiere": [
         "conversaciones"
       ],
@@ -270,6 +325,14 @@
         "Chat (widget y probador)"
       ],
       "cambios": [
+        {
+          "version": "1.18.0",
+          "fecha": "2026-12-16",
+          "notas": [
+            "Si el visitante escribe varios mensajes seguidos, el chat los junta (3 s sin escribir) y PROTEO los lee juntos y responde una vez. Mientras teclea el siguiente, espera.",
+            "Lo juntado sale enseguida si toca una opción, manda una foto, cierra el chat o cambia de pestaña."
+          ]
+        },
         {
           "version": "1.17.0",
           "fecha": "2026-12-15",
@@ -550,7 +613,7 @@
       "id": "meta",
       "nombre": "WhatsApp, Instagram y Messenger",
       "descripcion": "El mismo asistente en los canales de Meta, con botones, listas y tarjetas.",
-      "version": "1.8.0",
+      "version": "1.9.1",
       "requiere": [
         "conversaciones"
       ],
@@ -559,6 +622,22 @@
         "Plantilla para retomar en Conversaciones"
       ],
       "cambios": [
+        {
+          "version": "1.9.1",
+          "fecha": "2026-12-18",
+          "notas": [
+            "Instagram se conecta también con el token de un usuario del sistema (`EAA…`), el que entregan las apps de Meta nuevas con el inicio de sesión unificado (Meta ya no ofrece el inicio de sesión de Instagram en ellas). Todo va por `graph.facebook.com`: los mensajes salen por la Página de Facebook vinculada a la cuenta, que PROTEO busca entre las del token y recuerda. Antes, «Probar la conexión» respondía «Cannot parse access token». Los tokens `IGAA…` siguen yendo a `graph.instagram.com`.",
+            "«Probar la conexión» de Instagram avisa si el token no ve la Página vinculada a la cuenta."
+          ]
+        },
+        {
+          "version": "1.9.0",
+          "fecha": "2026-12-15",
+          "notas": [
+            "Las reacciones con emoji del cliente (👍, ❤️… sobre un mensaje, en WhatsApp, Instagram y Messenger) quedan en el hilo. El agente las lee con el siguiente mensaje, pero una reacción sola no lo hace contestar (antes respondía que solo leía texto) ni abre una conversación. Quitar la reacción no guarda nada.",
+            "Con un sticker, el agente ya no dice que no lo puede ver: sigue la conversación con naturalidad."
+          ]
+        },
         {
           "version": "1.8.0",
           "fecha": "2026-12-15",
@@ -922,12 +1001,26 @@
       "id": "comercio",
       "nombre": "Tienda conectada",
       "descripcion": "Conecta el inventario, los catálogos y los pedidos de otra plataforma: el asistente consulta productos y stock en vivo.",
-      "version": "0.6.0",
+      "version": "0.8.0",
       "requiere": [],
       "secciones": [
         "Tienda conectada, en Ajustes"
       ],
       "cambios": [
+        {
+          "version": "0.8.0",
+          "fecha": "2026-12-21",
+          "notas": [
+            "Catálogo en PDF: se sube en Tienda conectada y, cuando alguien pide el catálogo, el asistente manda ese documento en vez del enlace de la tienda (también por WhatsApp). El enlace queda solo para registrar pedidos y no se le manda al cliente. Al quitar el PDF, vuelve el enlace."
+          ]
+        },
+        {
+          "version": "0.7.0",
+          "fecha": "2026-12-16",
+          "notas": [
+            "El equipo también elige productos de la tienda: el botón de catálogo del chat y las líneas de una venta buscan en ella (el texto va en el campo que diga su esquema, «q» por defecto) y la tarjeta se pide con `ver_producto`, con el precio y el stock de ese momento. Sin tienda activa, todo sigue con el catálogo propio."
+          ]
+        },
         {
           "version": "0.6.0",
           "fecha": "2026-12-15",
@@ -1325,13 +1418,27 @@
       "id": "campanas",
       "nombre": "Campañas",
       "descripcion": "De qué anuncio llegó cada persona, el gasto de Meta y el retorno.",
-      "version": "1.3.0",
+      "version": "1.4.1",
       "requiere": [],
       "secciones": [
         "Campañas",
         "Cuenta publicitaria, en Canales"
       ],
       "cambios": [
+        {
+          "version": "1.4.1",
+          "fecha": "2026-12-22",
+          "notas": [
+            "El retorno ya no se calcula si el gasto de la cuenta publicitaria y las ventas están en monedas distintas (US$ frente a RD$ daba retornos de miles de veces). El informe muestra las ventas en su moneda y dice por qué no hay retorno."
+          ]
+        },
+        {
+          "version": "1.4.0",
+          "fecha": "2026-12-15",
+          "notas": [
+            "El filtro «Campaña o anuncio» agrupa cada campaña con sus anuncios debajo, sin repetir el nombre largo de la campaña en cada uno."
+          ]
+        },
         {
           "version": "1.3.0",
           "fecha": "2026-12-12",
